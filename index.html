@@ -1,0 +1,157 @@
+<div id="ai"><style>
+#ai{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#0f172a;line-height:1.5;margin:0}
+#ai *{box-sizing:border-box}
+#ai .w{max-width:1040px;margin:0 auto;padding:0 24px}
+#ai .hero{background:radial-gradient(1200px 500px at 80% -10%,#3b4cca 0,transparent 60%),#0b1020;color:#fff;padding:88px 0 80px}
+#ai .tag{display:inline-block;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#9fb0ff;margin-bottom:18px}
+#ai h1{font-size:clamp(32px,5.4vw,56px);line-height:1.08;margin:0 0 20px;font-weight:700;max-width:760px}
+#ai .sub{font-size:19px;color:#c7d0ee;max-width:620px;margin:0 0 32px}
+#ai .btn{display:inline-block;background:#6d7dff;color:#fff;text-decoration:none;padding:14px 26px;border-radius:10px;font-weight:600}
+#ai .tiers{display:flex;gap:10px;margin-top:48px;flex-wrap:wrap}
+#ai .t{flex:1;min-width:200px;padding:16px 18px;border-radius:12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);font-size:14px;color:#c7d0ee}
+#ai .t b{display:block;font-size:17px;margin-bottom:6px;color:#fff}
+#ai .t:nth-child(1) b{color:#7ee0b0}#ai .t:nth-child(2) b{color:#9fd0ff}#ai .t:nth-child(3) b{color:#ffd37a}#ai .t:nth-child(4) b{color:#ff9a9a}
+#ai section{padding:72px 0}
+#ai .alt{background:#f4f6fb}
+#ai h2{font-size:32px;margin:0 0 8px}
+#ai .lead{color:#475569;margin:0 0 36px;max-width:640px}
+#ai .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+#ai .c{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:24px}
+#ai .c h3{margin:0 0 8px;font-size:18px}
+#ai .c p{margin:0;color:#475569;font-size:15px}
+#ai .n{width:34px;height:34px;border-radius:50%;background:#0b1020;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;margin-bottom:14px}
+#ai .cta{background:#0b1020;color:#fff;text-align:center}
+#ai .cta p{color:#c7d0ee;margin:0 auto 28px;max-width:520px}
+#ai footer{padding:24px;text-align:center;font-size:13px;color:#64748b}
+#ai .q{font-size:18px;font-weight:600;line-height:1.35}
+#ai .ex{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:28px;box-shadow:0 10px 30px rgba(15,23,42,.06);max-width:760px}
+#ai .ex .top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+#ai .pill{background:#fff3d6;color:#8a5a00;border-radius:999px;padding:6px 14px;font-weight:700;font-size:14px}
+#ai .ex ul{margin:0;padding-left:20px;color:#334155;font-size:15px}
+#ai .ex li{margin:6px 0}
+#ai .note{font-size:13px;color:#64748b;margin-top:14px}
+#ai details{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:16px 20px;margin-bottom:12px}
+#ai summary{font-weight:600;cursor:pointer}
+#ai details p{margin:10px 0 0;color:#475569;font-size:15px}
+#ai .why{display:grid;grid-template-columns:1fr 1.6fr;gap:48px;align-items:start}
+#ai .why p{font-size:18px;color:#334155;margin:0 0 18px}
+#ai .why .big{font-size:26px;line-height:1.3;font-weight:600;color:#0f172a}
+#ai .not{list-style:none;margin:0;padding:0;max-width:760px}
+#ai .not li{padding:18px 0;border-top:1px solid #e2e8f0;font-size:17px;color:#334155}
+#ai .not li b{display:block;color:#0f172a;margin-bottom:4px}
+@media(max-width:760px){#ai .why{grid-template-columns:1fr;gap:20px}}
+#ai .hero{position:relative;overflow:hidden}
+#ai .rings{position:absolute;right:max(24px,calc(50% - 500px));top:44px;width:340px;height:340px}
+#ai .hero h1{max-width:600px}
+@media(max-width:900px){#ai .rings{display:none}}
+#ai .ic{width:44px;height:44px;border-radius:12px;background:#eef1ff;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+#ai .ic svg{width:24px;height:24px;stroke:#3b4cca;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#ai .chart{margin-top:28px;background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:24px}
+#ai .chart svg{width:100%;height:auto;display:block}
+#ai .chart h3{margin:0 0 4px;font-size:18px}
+#ai .chart p{margin:0 0 12px;color:#475569;font-size:15px}
+</style>
+<div class="hero"><svg class="rings" viewBox="0 0 340 340" role="img" aria-label="A change at the centre, with rings showing how far its effects reach"><circle cx="170" cy="170" r="160" fill="#ff9a9a" fill-opacity=".07" stroke="#ff9a9a" stroke-opacity=".55" stroke-dasharray="3 5"/><circle cx="170" cy="170" r="122" fill="#ffd37a" fill-opacity=".07" stroke="#ffd37a" stroke-opacity=".55" stroke-dasharray="3 5"/><circle cx="170" cy="170" r="80" fill="#9fd0ff" fill-opacity=".07" stroke="#9fd0ff" stroke-opacity=".55" stroke-dasharray="3 5"/><circle cx="170" cy="170" r="40" fill="#7ee0b0" fill-opacity=".07" stroke="#7ee0b0" stroke-opacity=".55" stroke-dasharray="3 5"/><line x1="170" y1="170" x2="210.0" y2="170.0" stroke="#7ee0b0" stroke-opacity=".35"/><line x1="170" y1="170" x2="163.1" y2="209.4" stroke="#7ee0b0" stroke-opacity=".35"/><line x1="170" y1="170" x2="94.8" y2="142.6" stroke="#9fd0ff" stroke-opacity=".35"/><line x1="170" y1="170" x2="210.0" y2="100.7" stroke="#9fd0ff" stroke-opacity=".35"/><line x1="170" y1="170" x2="239.3" y2="210.0" stroke="#9fd0ff" stroke-opacity=".35"/><line x1="170" y1="170" x2="64.3" y2="231.0" stroke="#ffd37a" stroke-opacity=".35"/><line x1="170" y1="170" x2="109.0" y2="64.3" stroke="#ffd37a" stroke-opacity=".35"/><line x1="170" y1="170" x2="275.7" y2="109.0" stroke="#ffd37a" stroke-opacity=".35"/><line x1="170" y1="170" x2="250.0" y2="308.6" stroke="#ff9a9a" stroke-opacity=".35"/><line x1="170" y1="170" x2="90.0" y2="308.6" stroke="#ff9a9a" stroke-opacity=".35"/><line x1="170" y1="170" x2="12.4" y2="142.2" stroke="#ff9a9a" stroke-opacity=".35"/><line x1="170" y1="170" x2="170.0" y2="10.0" stroke="#ff9a9a" stroke-opacity=".35"/><line x1="170" y1="170" x2="292.0" y2="170.0" stroke="#ffd37a" stroke-opacity=".35"/><line x1="170" y1="170" x2="201.6" y2="287.8" stroke="#ffd37a" stroke-opacity=".35"/><circle cx="210.0" cy="170.0" r="6" fill="#7ee0b0"/><circle cx="163.1" cy="209.4" r="6" fill="#7ee0b0"/><circle cx="94.8" cy="142.6" r="6" fill="#9fd0ff"/><circle cx="210.0" cy="100.7" r="6" fill="#9fd0ff"/><circle cx="239.3" cy="210.0" r="6" fill="#9fd0ff"/><circle cx="64.3" cy="231.0" r="6" fill="#ffd37a"/><circle cx="109.0" cy="64.3" r="6" fill="#ffd37a"/><circle cx="275.7" cy="109.0" r="6" fill="#ffd37a"/><circle cx="250.0" cy="308.6" r="6" fill="#ff9a9a"/><circle cx="90.0" cy="308.6" r="6" fill="#ff9a9a"/><circle cx="12.4" cy="142.2" r="6" fill="#ff9a9a"/><circle cx="170.0" cy="10.0" r="6" fill="#ff9a9a"/><circle cx="292.0" cy="170.0" r="6" fill="#ffd37a"/><circle cx="201.6" cy="287.8" r="6" fill="#ffd37a"/><circle cx="170" cy="170" r="16" fill="#6d7dff" fill-opacity=".3"/><circle cx="170" cy="170" r="9" fill="#fff"/></svg><div class="w">
+<span class="tag">Airambh &middot; AI engineering metrics</span>
+<h1>See how AI changes your engineering, and which changes can hurt.</h1>
+<p class="sub">Every code change is rated by how far it can travel, from Contained to Platform-wide, so review effort goes where the risk is. We measure speed, stability and AI return across your software teams, and show where AI helps.</p>
+<a class="btn" href="#contact">Start with a baseline scan</a>
+<div class="tiers">
+<div class="t"><b>Contained</b>Stays inside one component. Light review, fast path to merge.</div>
+<div class="t"><b>Team-level</b>Touches one team's code. Normal team review.</div>
+<div class="t"><b>Cross-team</b>Reaches code other teams depend on. Extra review and a named owner.</div>
+<div class="t"><b>Platform-wide</b>Hits shared or core paths. Full review and a staged rollout.</div>
+</div></div></div>
+
+<section><div class="w"><div class="why">
+<div><h2>Why we built this</h2><p class="big">More code is easy now. Better engineering is still hard.</p></div>
+<div>
+<p>AI tools make it easy to produce more changes. Whether that makes a team better is a different question, and speed alone cannot answer it.</p>
+<p>A faster pipeline that ships riskier changes is not progress. A careful team that avoids AI may be leaving real value behind. You only see which is happening when speed, stability and risk are read together.</p>
+<p>So we do two things: measure the work as it is, against each team's own past, and rate each change by how far its effects can reach. The goal is not more numbers. It is better judgement, in the right place, at the right time.</p>
+</div></div></div></section>
+
+<section><div class="w">
+<h2>What we measure</h2>
+<p class="lead">One view of how fast you ship, how safely, and what AI adds.</p>
+<div class="g">
+<div class="c"><div class="ic"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div><h3>Speed and stability</h3><p>Lead time, deploy frequency, change failure rate and restore time: the four DORA metrics.</p></div>
+<div class="c"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M6 6l2 2M16 16l2 2M18 6l-2 2M8 16l-2 2"/><circle cx="12" cy="12" r="3"/></svg></div><h3>AI effectiveness</h3><p>Share of AI-assisted work, cost per merged AI pull request, findings fixed before merge, issues that escaped.</p></div>
+<div class="c"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="10"/></svg></div><h3>Change risk</h3><p>Every pull request gets a reach level, from Contained to Platform-wide, with the reasons shown to the reviewer.</p></div>
+</div>
+<div class="chart"><h3>Each team against its own usual range</h3><p>The shaded band is what is normal for this team, learned from its history. A reading outside it is flagged for a conversation, not a verdict. Illustrative data.</p>
+<svg viewBox="0 0 760 230" role="img" aria-label="Line chart: weekly lead time stays inside the usual range, then drifts above it in the last three weeks">
+<rect x="60" y="130" width="680" height="30" fill="#9fb0ff" fill-opacity=".25"/>
+<line x1="60" y1="190" x2="740" y2="190" stroke="#cbd5e1"/><line x1="60" y1="40" x2="60" y2="190" stroke="#cbd5e1"/>
+<text x="68" y="124" font-size="12" fill="#475569">usual range</text>
+<polyline points="60,148 122,142 184,151 245,139 307,145 369,148 431,136 493,142 555,145 616,118 678,94 740,76" fill="none" stroke="#3b4cca" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="60" cy="148" r="3.5" fill="#3b4cca"/><circle cx="122" cy="142" r="3.5" fill="#3b4cca"/><circle cx="184" cy="151" r="3.5" fill="#3b4cca"/><circle cx="245" cy="139" r="3.5" fill="#3b4cca"/><circle cx="307" cy="145" r="3.5" fill="#3b4cca"/><circle cx="369" cy="148" r="3.5" fill="#3b4cca"/><circle cx="431" cy="136" r="3.5" fill="#3b4cca"/><circle cx="493" cy="142" r="3.5" fill="#3b4cca"/><circle cx="555" cy="145" r="3.5" fill="#3b4cca"/><circle cx="616" cy="118" r="5" fill="#e08a00"/><circle cx="678" cy="94" r="5" fill="#e08a00"/><circle cx="740" cy="76" r="5" fill="#e08a00"/>
+<text x="608" y="64" font-size="13" font-weight="600" fill="#b36b00">drift flagged</text>
+<text x="60" y="214" font-size="12" fill="#64748b">12 weeks ago</text><text x="740" y="214" font-size="12" fill="#64748b" text-anchor="end">this week</text>
+<text x="52" y="44" font-size="12" fill="#64748b" text-anchor="end">slower</text><text x="52" y="190" font-size="12" fill="#64748b" text-anchor="end">faster</text>
+</svg></div>
+</div></section>
+
+<section class="alt"><div class="w">
+<h2>The questions we help you answer</h2>
+<p class="lead">Most engineering leaders can feel these questions but cannot point to evidence.</p>
+<div class="g">
+<div class="c"><p class="q">Is AI making us faster, or just busier?</p></div>
+<div class="c"><p class="q">Which of today's changes could break something far away?</p></div>
+<div class="c"><p class="q">Is each team improving against its own past?</p></div>
+<div class="c"><p class="q">What are we paying for AI, and what did it buy?</p></div>
+</div></div></section>
+
+<section><div class="w">
+<h2>A closer look at one change</h2>
+<p class="lead">Every pull request gets a reach level and the reasons behind it, so a reviewer knows what to look at and why.</p>
+<div class="ex">
+<div class="top"><b>Pull request: update shared date helper</b><span class="pill">Cross-team</span></div>
+<ul>
+<li>The code it edits is used by several other teams.</li>
+<li>The owning team is not the team making the change.</li>
+<li>The change is larger than this team usually ships.</li>
+<li>Suggested review: owner sign-off plus a staged rollout.</li>
+</ul>
+<p class="note">Illustrative example. Real ratings come from your own code and history.</p>
+</div></div></section>
+
+<section><div class="w">
+<h2>What your team gets</h2>
+<p class="lead">Practical results for the people who build, review, secure and pay for software.</p>
+<div class="g" style="grid-template-columns:repeat(auto-fit,minmax(290px,1fr))">
+<div class="c"><h3>Faster, calmer reviews</h3><p>Low-risk changes take the light path, so reviewers spend time on the changes that can travel.</p></div>
+<div class="c"><h3>Fewer surprise incidents</h3><p>Wide-reach changes are flagged before merge, with the reason and the review they need.</p></div>
+<div class="c"><h3>Proof of what AI is worth</h3><p>See AI-assisted and human work side by side by team and task type, with cost per merged AI pull request.</p></div>
+<div class="c"><h3>Your own baseline</h3><p>Each team is compared with its own history, so trends and drift are fair and clear.</p></div>
+<div class="c"><h3>Security and audit ready</h3><p>Every rating, finding and agent action is recorded, explainable and open to audit.</p></div>
+<div class="c"><h3>Spend under control</h3><p>Cost per agent and per merged pull request, with limits and an off switch.</p></div>
+</div></div></section>
+
+<section><div class="w">
+<h2>How we think about it</h2>
+<p class="lead">Principles that shape what we build and what we refuse to do.</p>
+<div class="g" style="grid-template-columns:repeat(auto-fit,minmax(440px,1fr))">
+<div class="c"><h3>Your history is the yardstick</h3><p>Each team is compared with its own past. We set that baseline before claiming any improvement.</p></div>
+<div class="c"><h3>Teams, not individuals</h3><p>Metrics are shown for teams and repositories. We do not score individual people.</p></div>
+<div class="c"><h3>Every rating is explained</h3><p>A level without reasons is just a number. Reviewers always see why.</p></div>
+<div class="c"><h3>AI is held to the same bar</h3><p>Agents have limited permissions, a spending limit, an off switch, and every action goes in an audit record.</p></div>
+</div></div></section>
+
+<section><div class="w">
+<h2>Questions you may have</h2>
+<p class="lead">Short answers to what careful buyers usually ask first.</p>
+<details><summary>Does it score individual developers?</summary><p>No. Results are shown for teams and repositories, with a minimum group size so no one person can be picked out.</p></details>
+<details><summary>Does it replace code review?</summary><p>No. It directs review effort: light-touch changes move faster, and wide-reach changes get the attention they need.</p></details>
+<details><summary>What do you read to get started?</summary><p>Your Git history and your Jira issues, to learn each team's usual ranges before anything is rated.</p></details>
+<details><summary>How do we know it is working?</summary><p>We track speed and stability (the four DORA metrics) and AI results such as cost per merged AI pull request, and we compare each against your own baseline.</p></details>
+<details><summary>Can AI agents change our code?</summary><p>Agents explain ratings and review changes within limits you set. Every action is recorded, and you can switch them off.</p></details>
+</div></section>
+
+<section class="cta" id="contact"><div class="w">
+<h2>Start with a baseline scan</h2>
+<p>Tell us your team size and tools, and we will show you how your teams work today and where AI helps or hurts.</p>
+<a class="btn" href="mailto:support@airambh.com">support@airambh.com</a>
+</div></section>
+<footer>&copy; Airambh</footer>
+</div>
