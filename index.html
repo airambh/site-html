@@ -1,167 +1,449 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIrambh</title>
+<meta name="description" content="Every change, prompt to production, with proof you can trust. Provenance, blast radius and measurement for software built by people and agents.">
+<meta name="theme-color" content="#0A0F1C">
+</head>
+<body>
 <div id="ai"><style>
-@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&display=swap");
-#ai{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#0f172a;line-height:1.5;margin:0}
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Poppins:wght@500;700&display=swap");
+#ai{
+  --bg:#0A0F1C;--bg2:#0D1424;--panel:#111a2e;--line:rgba(255,255,255,.07);--line2:rgba(255,255,255,.13);
+  --tx:#E9EDF6;--mut:#A3AEC8;--dim:#6C7894;
+  --amber:#F2B25C;--amber2:#C97B2E;--navy:#1F2A44;
+  --g:#6FD6A4;--b:#8EC5FF;--y:#FFD37A;--r:#FF9A9A;
+  --e:cubic-bezier(.2,.7,.2,1);
+  --sans:"IBM Plex Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  position:relative;background:var(--bg);color:var(--tx);font-family:var(--sans);font-size:16px;line-height:1.6;margin:0;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:clip;
+}
+html:has(body>#ai),body:has(>#ai){margin:0;padding:0;background:#0A0F1C}
+@media(prefers-reduced-motion:no-preference){html:has(#ai){scroll-behavior:smooth}}
 #ai *{box-sizing:border-box}
-#ai .w{max-width:1040px;margin:0 auto;padding:0 24px}
-#ai .hero{position:relative;overflow:hidden;background:radial-gradient(1200px 500px at 80% -10%,#33456e 0,transparent 60%),#141c30;color:#fff;padding:88px 0 80px}
-#ai .hgrid{display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:center}
-#ai .tag{display:inline-block;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#F2B25C;margin-bottom:18px}
-#ai h1,#ai h2{font-family:Poppins,system-ui,sans-serif}
-#ai h1{font-size:clamp(34px,5.2vw,56px);line-height:1.06;margin:0 0 20px;font-weight:700}
-#ai h1 span{color:#F2B25C}
-#ai .sub{font-size:19px;color:#c7d0ee;max-width:560px;margin:0 0 30px}
-#ai .btn{display:inline-block;background:#F2B25C;color:#1F2A44;text-decoration:none;padding:14px 26px;border-radius:10px;font-weight:600}
-#ai .btn2{display:inline-block;color:#c7d0ee;text-decoration:none;padding:14px 8px;margin-left:10px;font-weight:600}
-#ai .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
-#ai .chip{font-size:13px;color:#c7d0ee;border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:6px 12px}
-#ai .term{background:#060a17;border:1px solid rgba(255,255,255,.14);border-radius:14px;box-shadow:0 30px 60px rgba(0,0,0,.35);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;overflow:hidden}
-#ai .term .bar{display:flex;gap:6px;padding:12px 14px;border-bottom:1px solid rgba(255,255,255,.08)}
-#ai .term .bar i{width:10px;height:10px;border-radius:50%;background:#2a3150;display:block}
-#ai .term .body{padding:18px 20px;line-height:1.9}
-#ai .term .d{color:#64748b}#ai .term .ok{color:#7ee0b0}#ai .term .y{color:#ffd37a}#ai .term .b{color:#9fd0ff}#ai .term .p{color:#c7d0ee}
+#ai ::selection{background:rgba(242,178,92,.35);color:#fff}
+#ai a{color:inherit}
+#ai button{font-family:inherit}
+#ai .w{max-width:1160px;margin:0 auto;padding:0 28px}
+#ai h1,#ai h2,#ai h3{font-family:var(--sans);font-weight:600;letter-spacing:-.02em;margin:0;color:#fff}
+#ai h2{font-size:clamp(30px,4vw,46px);line-height:1.12;margin-bottom:18px;max-width:780px}
+#ai h3{font-size:18px;line-height:1.3;letter-spacing:-.01em}
+#ai .lead{color:var(--mut);font-size:17.5px;max-width:680px;margin:0 0 48px}
+#ai .eyebrow{display:inline-flex;align-items:center;gap:12px;font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--amber);margin-bottom:22px}
+#ai .eyebrow:before{content:"";width:18px;height:1px;background:var(--amber)}
+#ai section{position:relative;padding:128px 0;scroll-margin-top:72px}
+#ai section+section{border-top:1px solid var(--line)}
+#ai .alt{background:var(--bg2)}
+#ai code{font-family:var(--mono)}
+
+/* buttons */
+#ai .btn{display:inline-flex;align-items:center;gap:10px;background:var(--amber);color:#1a2238;text-decoration:none;padding:13px 22px;border-radius:10px;font-weight:600;font-size:15px;border:0;cursor:pointer;
+  box-shadow:0 1px 0 rgba(255,255,255,.35) inset;transition:transform .25s var(--e),background .25s}
+#ai .btn:hover{transform:translateY(-1px);background:#F5BE70}
+#ai .btn .ar{transition:transform .25s var(--e)}#ai .btn:hover .ar{transform:translateY(2px)}
+#ai .ghost{display:inline-flex;align-items:center;gap:10px;color:var(--tx);text-decoration:none;padding:12px 18px;border-radius:10px;font-weight:500;font-size:15px;border:1px solid var(--line2);background:transparent;cursor:pointer;transition:background .25s,border-color .25s}
+#ai .ghost:hover{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.24)}
+#ai kbd{font:500 11px/1 var(--mono);padding:4px 6px;border-radius:5px;border:1px solid var(--line2);background:rgba(255,255,255,.04);color:var(--mut)}
+#ai :focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:6px}
+
+/* progress + nav */
+#ai .prog{position:fixed;top:0;left:0;right:0;height:2px;background:var(--amber);transform-origin:0 50%;transform:scaleX(0);z-index:100;pointer-events:none}
+#ai .nav{position:sticky;top:0;z-index:60;transition:background .35s,border-color .35s;border-bottom:1px solid transparent}
+#ai .nav.stuck{background:rgba(10,15,28,.78);backdrop-filter:saturate(160%) blur(14px);-webkit-backdrop-filter:saturate(160%) blur(14px);border-bottom-color:var(--line)}
+#ai .nav .w{display:flex;align-items:center;justify-content:space-between;height:72px;gap:24px}
+#ai .logo{display:block;text-decoration:none;flex:none}
+#ai .logo svg{height:38px;width:auto;display:block}
+#ai .links{display:flex;gap:2px;font-size:14px}
+#ai .links a{text-decoration:none;color:var(--mut);padding:8px 12px;border-radius:8px;transition:color .2s}
+#ai .links a:hover,#ai .links a.on{color:#fff}
+#ai .nr{display:flex;align-items:center;gap:10px}
+#ai .kbtn{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--mut);background:transparent;border:1px solid var(--line2);border-radius:9px;padding:7px 8px 7px 12px;cursor:pointer;transition:border-color .2s,color .2s}
+#ai .kbtn:hover{color:#fff;border-color:rgba(255,255,255,.25)}
+#ai:not(.js) .kbtn{display:none}
+#ai .nav .navcta{padding:8px 14px;font-size:14px}
+
+/* hero */
+#ai .hero{position:relative;margin-top:-72px;padding:184px 0 128px;overflow:hidden;isolation:isolate}
+#ai .hero:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(520px circle at var(--mx,72%) var(--my,40%),rgba(242,178,92,.07),transparent 65%),
+             radial-gradient(900px 520px at 85% -10%,rgba(51,69,110,.65),transparent 62%),
+             radial-gradient(700px 420px at 0% 100%,rgba(31,42,68,.55),transparent 60%)}
+#ai .hgrid{display:grid;grid-template-columns:1.25fr 1fr;gap:56px;align-items:center}
+#ai .tag{display:block;font:500 12px/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--amber);margin-bottom:26px}
+#ai h1{font-size:clamp(38px,5.2vw,64px);line-height:1.05;letter-spacing:-.03em;margin-bottom:28px}
+#ai h1 span{color:var(--amber)}
+#ai .sub{font-size:18px;color:var(--mut);max-width:580px;margin:0 0 36px;line-height:1.65}
+#ai .chips{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:40px;padding-top:28px;border-top:1px solid var(--line)}
+#ai .chip{display:inline-flex;align-items:center;gap:9px;font-size:13.5px;color:var(--mut)}
+#ai .chip:before{content:"";width:5px;height:5px;background:var(--amber);flex:none}
+#ai .stage{position:relative;perspective:1200px}
+#ai .tilt{transform-style:preserve-3d;transition:transform .6s var(--e);will-change:transform}
+
+/* terminal */
+#ai .term{position:relative;border-radius:12px;background:linear-gradient(180deg,rgba(20,29,50,.94),rgba(8,12,24,.97));border:1px solid var(--line2);
+  box-shadow:0 50px 100px -30px rgba(0,0,0,.7);font:13.5px/1.9 var(--mono);overflow:hidden;color:#C7D0EE}
+#ai .term .bar{display:flex;align-items:center;gap:7px;padding:11px 14px;border-bottom:1px solid var(--line)}
+#ai .term .bar i{width:10px;height:10px;border-radius:50%;background:#2a3350;display:block}
+#ai .term .bar span{flex:1;text-align:center;font-size:11.5px;color:var(--dim);letter-spacing:.02em}
+#ai .term .rp{all:unset;font:11.5px var(--mono);color:var(--dim);cursor:pointer;padding:2px 6px;border-radius:5px;transition:color .2s,background .2s}
+#ai .term .rp:hover{color:#fff;background:rgba(255,255,255,.06)}
+#ai .term .rp:focus-visible{outline:2px solid var(--amber)}
+#ai .term .rp[hidden]{display:inline-block;visibility:hidden}
+#ai .term .bar .sp{width:60px}
+#ai .term .body{padding:20px 22px 24px}
+#ai .term .d{color:#5E6A88}#ai .term .ok{color:var(--g)}#ai .term .y{color:var(--y)}#ai .term .b{color:var(--b)}#ai .term .p{color:#D3DAEF}#ai .term .r{color:var(--r)}
 #ai .term .blur{filter:blur(3.5px);user-select:none}
-#ai section{padding:72px 0}
-#ai .alt{background:#f4f6fb}
-#ai h2{font-size:32px;margin:0 0 8px}
-#ai .lead{color:#475569;margin:0 0 36px;max-width:640px;font-size:17px}
-#ai .flow{display:flex;align-items:stretch;gap:0;flex-wrap:wrap;margin-top:8px}
-#ai .st{flex:1;min-width:120px;text-align:center;padding:18px 8px;border:1px solid #e2e8f0;background:#fff;font-weight:600;position:relative}
-#ai .st small{display:block;font-weight:400;color:#64748b;font-size:13px;margin-top:4px}
-#ai .st.fast{background:#eefcf4;border-color:#bfead2}
-#ai .st.slow{background:#fff8e8;border-color:#f3dca5}
-#ai .st:first-child{border-radius:12px 0 0 12px}#ai .st:last-child{border-radius:0 12px 12px 0}
-#ai .flowlab{display:flex;margin-top:10px;font-size:14px;color:#475569}
-#ai .flowlab div:first-child{flex:2;color:#1f8a57}#ai .flowlab div:last-child{flex:3;text-align:right;color:#a36a00}
-#ai .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
-#ai .c{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:26px}
-#ai .c h3{margin:0 0 8px;font-size:19px}
-#ai .c p{margin:0;color:#475569;font-size:15px}
-#ai .k{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#C97B2E;font-weight:700;margin-bottom:10px}
-#ai .tiers{display:flex;gap:10px;flex-wrap:wrap}
-#ai .t{flex:1;min-width:200px;padding:16px 18px;border-radius:12px;background:#fff;border:1px solid #e2e8f0;font-size:14px;color:#475569}
-#ai .t b{display:block;font-size:17px;margin-bottom:6px}
-#ai .t:nth-child(1){border-top:4px solid #2fbf7f}#ai .t:nth-child(2){border-top:4px solid #4ba3f0}#ai .t:nth-child(3){border-top:4px solid #e0a400}#ai .t:nth-child(4){border-top:4px solid #e05a5a}
-#ai .q{font-size:18px;font-weight:600;line-height:1.35;margin:0}
-#ai .chart{margin-top:8px;background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:24px}
-#ai .chart svg{width:100%;height:auto;display:block}
-#ai details{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:16px 20px;margin-bottom:12px;max-width:760px}
-#ai summary{font-weight:600;cursor:pointer}
-#ai details p{margin:10px 0 0;color:#475569;font-size:15px}
-#ai .cta{background:#1F2A44;color:#fff;text-align:center}
-#ai .cta p{color:#c7d0ee;margin:0 auto 28px;max-width:520px}
-#ai footer{padding:24px;text-align:center;font-size:13px;color:#64748b}
-#ai .rings{position:absolute;right:calc(50% - 640px);top:50%;transform:translateY(-66%);width:760px;height:760px;opacity:.85;pointer-events:none;z-index:0}
-#ai .hero .w{position:relative;z-index:1}
-#ai .nav{display:flex;justify-content:space-between;align-items:center;margin:-56px 0 56px}
-#ai .logo{display:block;text-decoration:none}
-#ai .logo svg{height:72px;width:auto;display:block}
-#ai .navcta{color:#fff;text-decoration:none;font-weight:600;font-size:15px;border:1px solid rgba(255,255,255,.25);border-radius:10px;padding:9px 16px}
-#ai .term{position:relative;margin-top:150px;backdrop-filter:blur(2px);background:rgba(6,10,23,.88)}
-@media(max-width:900px){#ai .rings{right:-320px;opacity:.5}}
-#ai .tools{padding:56px 0;border-bottom:1px solid #e2e8f0}
-#ai .tg{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-#ai .tc{border:1px solid #e2e8f0;border-radius:14px;padding:20px;background:#fff}
-#ai .tc .tl{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#C97B2E;font-weight:700;margin-bottom:8px}
-#ai .tc b{display:block;font-size:16px;margin-bottom:6px;color:#1F2A44}
-#ai .tc p{margin:0;font-size:14px;color:#475569}
-#ai .loop{display:flex;gap:14px;align-items:flex-start;margin-top:28px;padding:18px 20px;border-radius:12px;background:#1F2A44;color:#c7d0ee;font-size:16px}
-#ai .loop b{color:#fff}
-#ai .loop .li{font-size:26px;line-height:1;color:#F2B25C}
-#ai .shift{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:44px}
-#ai .sh{border:1px solid #e2e8f0;border-radius:14px;padding:18px 20px;background:#fff}
-#ai .sh .was{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#64748b;font-weight:700;margin-bottom:8px}
-#ai .sh .arr{font-size:15px;color:#64748b}
-#ai .sh .arr b{color:#1F2A44}
-#ai .sublead{font-size:20px;font-weight:600;margin:0 0 16px;color:#1F2A44}
-#ai .lead-sec{background:#1F2A44;color:#fff}
-#ai .lead-sec h2{color:#fff}
-#ai .eyebrow{display:inline-block;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#F2B25C;margin-bottom:12px}
-#ai .lead2{color:#c7d0ee;margin:0 0 36px;max-width:660px;font-size:17px}
-#ai .lg{grid-template-columns:repeat(3,1fr)}#ai .lg .wide{grid-column:span 2}
-@media(max-width:900px){#ai .lg{grid-template-columns:1fr}#ai .lg .wide{grid-column:auto}}
-#ai .c.dk{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.14)}
-#ai .c.dk h3{color:#fff}#ai .c.dk p{color:#c7d0ee}
-#ai .inc{background:#141c30;color:#fff}
-#ai .inc h2{color:#fff}
-#ai .incgrid{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center}
-#ai .inc .term{margin-top:0}
-#ai .term .r{color:#ff9a9a}#ai .term .y{color:#ffd37a}
-#ai .ticks{list-style:none;padding:0;margin:0;color:#e2e8f0;font-size:16px}
-#ai .ticks li{padding:6px 0 6px 28px;position:relative}
-#ai .ticks li:before{content:"";position:absolute;left:4px;top:13px;width:10px;height:10px;border-radius:50%;background:#F2B25C}
-@media(max-width:900px){#ai .incgrid{grid-template-columns:1fr}}
-#ai .us{background:#fff;border-top:1px solid #e2e8f0}
-#ai .usgrid{display:grid;grid-template-columns:1fr 1.4fr;gap:56px;align-items:start}
-#ai .us p{font-size:17px;color:#334155;margin:0 0 18px}
-#ai .eyebrow.dkb{color:#C97B2E}
-#ai .stat{font-family:Poppins,system-ui,sans-serif;font-size:88px;font-weight:700;line-height:1;color:#C97B2E;margin:20px 0 10px}
-#ai .us .statl{font-size:16px;color:#475569;max-width:340px}
-#ai .three{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
-#ai .three div{border-top:3px solid #F2B25C;padding-top:12px}
-#ai .three b{display:block;color:#1F2A44;margin-bottom:4px}
-#ai .three span{font-size:14px;color:#475569}
-@media(max-width:900px){#ai .usgrid{grid-template-columns:1fr;gap:20px}#ai .three{grid-template-columns:1fr}}
-@media(max-width:900px){#ai .hgrid{grid-template-columns:1fr}#ai .st{min-width:45%}#ai .st:first-child,#ai .st:last-child{border-radius:0}#ai .flowlab{display:none}}
+#ai.js .term .ln{opacity:0;transform:translateY(3px);transition:opacity .4s var(--e),transform .4s var(--e)}
+#ai.js .term .ln.on{opacity:1;transform:none}
+#ai .caret{display:inline-block;width:7px;height:15px;background:var(--amber);vertical-align:-2px;margin-left:4px;animation:ai-blink 1.05s steps(1) infinite}
+@keyframes ai-blink{50%{opacity:0}}
+
+/* cards with cursor-aware edge light */
+#ai .card{position:relative;background:rgba(255,255,255,.022);border:1px solid var(--line);border-radius:14px;padding:28px;isolation:isolate}
+#ai .card:before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;pointer-events:none;opacity:0;transition:opacity .35s;
+  background:radial-gradient(240px circle at var(--mx,50%) var(--my,50%),rgba(242,178,92,.55),transparent 70%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+#ai .card:hover:before{opacity:1}
+#ai .card p{margin:0;color:var(--mut);font-size:15px}
+#ai .k{font:500 11.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--amber);margin-bottom:14px}
+
+/* reveal */
+#ai.js [data-r]{opacity:0;transform:translateY(16px);transition:opacity .8s var(--e) var(--d,0ms),transform .8s var(--e) var(--d,0ms)}
+#ai.js [data-r].in{opacity:1;transform:none}
+#ai.js [data-r].in.done{transition:none}
+
+/* tools */
+#ai .rail{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+#ai .rail .card{padding:24px}
+#ai .st-n{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+#ai .st-n .k{margin:0}
+#ai .st-n span{font:12px var(--mono);color:var(--dim)}
+#ai .rail b{display:block;font-size:16.5px;font-weight:600;margin-bottom:8px;color:#fff;letter-spacing:-.01em}
+#ai .rail p{font-size:14.5px}
+
+/* shift */
+#ai .shift{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:96px}
+#ai .shift .card{padding:24px}
+#ai .shift .from{display:inline-block;position:relative;color:var(--dim);font-size:15px;margin:2px 0 10px}
+#ai .shift .from:after{content:"";position:absolute;left:-2px;right:-2px;top:52%;height:1.5px;background:var(--amber2);transform:scaleX(0);transform-origin:0 50%;transition:transform .7s var(--e) calc(var(--d,0ms) + 450ms)}
+#ai .shift .in .from:after,#ai:not(.js) .shift .from:after{transform:scaleX(1)}
+#ai .shift .to{display:block;color:#fff;font-weight:500;font-size:16.5px;line-height:1.4;letter-spacing:-.01em}
+#ai .shift .to:before{content:"\2192\00a0";color:var(--amber)}
+#ai .sublead{font-size:clamp(22px,2.6vw,30px);font-weight:500;margin:0 0 40px;color:#fff;letter-spacing:-.02em}
+#ai .sublead span{color:var(--mut)}
+
+/* pipeline */
+#ai .pipe{position:relative;padding-top:8px}
+#ai .track{position:absolute;top:31px;left:10%;right:10%;height:2px;border-radius:2px;background:var(--line2)}
+#ai .track .fill{position:absolute;inset:0;border-radius:inherit;background:linear-gradient(90deg,var(--g) 0%,var(--g) 22%,var(--amber) 32%,var(--amber2) 100%);transform-origin:0 50%;transform:scaleX(0);transition:transform 1.6s var(--e) .2s}
+#ai .pipe.in .track .fill,#ai:not(.js) .track .fill{transform:scaleX(1)}
+#ai .pulse{position:absolute;top:50%;left:0;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.1);opacity:0}
+#ai .pipe.in .pulse{animation:ai-travel 7s cubic-bezier(.45,0,.55,1) infinite 1.8s}
+@keyframes ai-travel{0%{left:0;opacity:0}3%{opacity:1}10%{left:25%}16%{left:25%}40%{left:50%}48%{left:50%}70%{left:75%}78%{left:75%}96%{left:100%;opacity:1}100%{left:100%;opacity:0}}
+#ai .nodes{position:relative;display:grid;grid-template-columns:repeat(5,1fr)}
+#ai .node{text-align:center}
+#ai .node .o{width:48px;height:48px;margin:0 auto 16px;border-radius:12px;display:grid;place-items:center;background:var(--panel);border:1px solid var(--line2);font:500 12px var(--mono);color:var(--mut)}
+#ai .node.fast .o{border-color:rgba(111,214,164,.45);color:var(--g)}
+#ai .node.slow .o{border-color:rgba(242,178,92,.42);color:var(--amber)}
+#ai .node b{display:block;font-weight:600;font-size:16px;color:#fff}
+#ai .node small{display:block;font:12.5px var(--mono);color:var(--dim);margin-top:2px}
+#ai .flowlab{display:grid;grid-template-columns:2fr 3fr;margin-top:28px;font:13px var(--mono)}
+#ai .flowlab div{padding:10px 14px;border-radius:8px}
+#ai .flowlab div:first-child{color:var(--g);background:rgba(111,214,164,.06);margin-right:8px}
+#ai .flowlab div:last-child{color:var(--amber);background:rgba(242,178,92,.06);text-align:right}
+
+/* trace (loop) */
+#ai .loop{margin-top:72px;padding:32px;border-radius:16px;background:var(--panel);border:1px solid var(--line2)}
+#ai .loop>p{margin:0 0 28px;color:var(--mut);font-size:16.5px;max-width:820px}
+#ai .loop>p b{color:#fff;font-weight:600}
+#ai .trace{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);position:relative}
+#ai .trace li{position:relative;padding:0 14px 0 0}
+#ai .trace li:last-child{padding:0}
+#ai .trace button{all:unset;box-sizing:border-box;display:block;width:100%;height:100%;cursor:pointer;padding:16px 16px 18px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.015);transition:border-color .35s,background .35s}
+#ai .trace button:hover{border-color:var(--line2)}
+#ai .trace button:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+#ai .trace li:not(:last-child):after{content:"";position:absolute;top:50%;right:1px;width:12px;height:1px;background:var(--line2);transition:background .35s}
+#ai .trace .tk{display:flex;justify-content:space-between;font:500 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-bottom:12px;transition:color .35s}
+#ai .trace .tv{display:block;font:13px/1.5 var(--mono);color:var(--mut);transition:color .35s}
+#ai .trace li.lit button{border-color:rgba(242,178,92,.35);background:rgba(242,178,92,.05)}
+#ai .trace li.lit .tk{color:var(--amber)}
+#ai .trace li.lit .tv{color:#fff}
+#ai .trace li.lit:not(:last-child):after{background:var(--amber)}
+#ai .tnote{margin-top:16px;font:12.5px var(--mono);color:var(--dim)}
+
+/* incident */
+#ai .incgrid{display:grid;grid-template-columns:1.05fr 1fr;gap:72px;align-items:center}
+#ai .ticks{list-style:none;padding:0;margin:0;font-size:16px}
+#ai .ticks li{padding:12px 0 12px 30px;position:relative;color:var(--tx);border-top:1px solid var(--line)}
+#ai .ticks li:last-child{border-bottom:1px solid var(--line)}
+#ai .ticks li:before{content:"";position:absolute;left:2px;top:19px;width:12px;height:7px;border-left:1.6px solid var(--amber);border-bottom:1.6px solid var(--amber);transform:rotate(-45deg)}
+#ai .inc .lead{margin-bottom:36px}
+
+/* principles */
+#ai .bento{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+#ai .bento .card{padding:34px}
+#ai .bento h3{font-size:21px;margin-bottom:10px}
+
+/* blast radius explorer */
+#ai .bgrid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start;margin-top:8px}
+#ai .radar{position:relative;max-width:500px;width:100%;margin:0 auto}
+#ai .radar svg{width:100%;height:auto;display:block;overflow:visible}
+#ai .radar .rc{stroke-opacity:.22;fill-opacity:0;transition:stroke-opacity .45s,fill-opacity .45s,stroke-width .45s}
+#ai .radar .ring.lit .rc{stroke-opacity:.6;fill-opacity:.035}
+#ai .radar .ring.act .rc{stroke-opacity:1;fill-opacity:.07;stroke-width:1.4}
+#ai .radar .ring .dt{opacity:.22;transition:opacity .45s}
+#ai .radar .ring.lit .dt{opacity:1}
+#ai .radar .ring .dt text{font:500 10px var(--mono);fill:var(--dim);transition:fill .45s}
+#ai .radar .ring.lit .dt text{fill:#D3DAEF}
+#ai .radar .ring .rl{font:500 9px var(--mono);letter-spacing:.16em;opacity:.4;transition:opacity .45s}
+#ai .radar .ring.lit .rl{opacity:.95}
+#ai .radar .rip{transform-origin:250px 250px;transform:scale(0);opacity:0}
+#ai .rcap{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:18px;padding-top:14px;border-top:1px solid var(--line);font:13px var(--mono)}
+#ai .rcap code{color:#fff}
+#ai .rcap span{color:var(--dim);white-space:nowrap}
+#ai .pick{margin-bottom:28px}
+#ai .pick .pl{font:500 11.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:12px}
+#ai .chgs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#ai .chg{all:unset;box-sizing:border-box;cursor:pointer;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.015);transition:border-color .3s,background .3s}
+#ai .chg:hover{border-color:var(--line2);background:rgba(255,255,255,.035)}
+#ai .chg:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+#ai .chg code{display:block;font-size:12px;color:var(--mut);margin-bottom:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#ai .chg span{display:block;font-size:14px;color:#fff;line-height:1.35}
+#ai .chg[aria-pressed="true"]{border-color:rgba(242,178,92,.55);background:rgba(242,178,92,.07)}
+#ai .chg[aria-pressed="true"] code{color:var(--amber)}
+#ai .tiers{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+#ai .tier{position:relative;display:grid;grid-template-columns:auto 1fr;gap:2px 16px;padding:16px 4px 16px 18px;border-bottom:1px solid var(--line);transition:background .4s,opacity .4s}
+#ai .tier .sw{grid-row:span 2;width:9px;height:9px;margin-top:7px;border-radius:50%;background:var(--c)}
+#ai .tier b{font-size:16px;font-weight:600;color:#fff}
+#ai .tier span{font-size:14.5px;color:var(--mut)}
+#ai .tier:before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:2px;background:var(--c);transform:scaleY(0);transition:transform .4s var(--e)}
+#ai.js .tiers.live .tier{opacity:.45}
+#ai.js .tiers.live .tier.on{opacity:1;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 8%,transparent),transparent 70%)}
+#ai .tier.on:before{transform:scaleY(1)}
+
+/* standup */
+#ai .qlist{display:grid;grid-template-columns:1fr 1fr;column-gap:56px;list-style:none;margin:0;padding:0;counter-reset:q}
+#ai .qlist li{display:flex;gap:20px;padding:26px 0;border-top:1px solid var(--line);font-size:clamp(18px,1.8vw,21px);font-weight:500;line-height:1.4;color:#fff;letter-spacing:-.01em;transition:color .3s}
+#ai .qlist li:before{content:counter(q,decimal-leading-zero);counter-increment:q;flex:none;font:500 12px/2.2 var(--mono);color:var(--dim);transition:color .3s}
+#ai .qlist li:hover,#ai .qlist li:hover:before{color:var(--amber)}
+
+/* leaders */
+#ai .lg{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+#ai .lg .wide{grid-column:span 2}
+#ai .lg .card{padding:30px}
+#ai .lg h3{margin-bottom:10px}
+#ai .lead-sec{background:radial-gradient(800px 400px at 100% 0%,rgba(51,69,110,.4),transparent 60%),var(--bg2)}
+
+/* chart */
+#ai .chart{position:relative;padding:28px 28px 20px}
+#ai .chart:before{display:none}
+#ai .chart svg{width:100%;height:auto;display:block;overflow:visible}
+#ai .chart .ln{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.2s var(--e) .3s}
+#ai .chart.in .ln,#ai:not(.js) .chart .ln{stroke-dashoffset:0}
+#ai .chart .band{transform-origin:0 145px;transform:scaleY(0);transition:transform 1s var(--e)}
+#ai .chart.in .band,#ai:not(.js) .chart .band{transform:scaleY(1)}
+#ai .chart .df{opacity:0;transition:opacity .5s 2.2s}
+#ai .chart.in .df,#ai:not(.js) .chart .df{opacity:1}
+#ai .chart .cross{opacity:0;transition:opacity .2s;pointer-events:none}
+#ai .chart .cross.on{opacity:1}
+#ai .chart .legend{display:flex;flex-wrap:wrap;gap:20px;font:12.5px var(--mono);color:var(--dim);margin-top:14px;align-items:center}
+#ai .chart .legend i{display:inline-block;width:14px;height:8px;border-radius:2px;margin-right:8px}
+#ai .chart .legend .note{margin-left:auto}
+
+/* faq */
+#ai .fgrid{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px;align-items:start}
+#ai .fgrid .hd{position:sticky;top:110px}
+#ai details{border-bottom:1px solid var(--line);interpolate-size:allow-keywords}
+#ai details:first-child{border-top:1px solid var(--line)}
+#ai summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 4px;font-weight:500;font-size:17px;cursor:pointer;color:#fff;transition:color .2s}
+#ai summary::-webkit-details-marker{display:none}
+#ai summary:hover{color:var(--amber)}
+#ai summary .pm{flex:none;position:relative;width:14px;height:14px;color:var(--mut)}
+#ai summary .pm:before,#ai summary .pm:after{content:"";position:absolute;left:0;top:50%;width:14px;height:1.5px;margin-top:-.75px;background:currentColor;transition:transform .4s var(--e)}
+#ai summary .pm:after{transform:rotate(90deg)}
+#ai details[open] summary .pm{color:var(--amber)}
+#ai details[open] summary .pm:after{transform:rotate(0)}
+#ai details::details-content{height:0;overflow:hidden;transition:height .45s var(--e),content-visibility .45s allow-discrete}
+#ai details[open]::details-content{height:auto}
+#ai details p{margin:0;padding:0 48px 24px 4px;color:var(--mut);font-size:15.5px}
+
+/* why us */
+#ai .usgrid{display:grid;grid-template-columns:1fr 1.35fr;gap:72px;align-items:start}
+#ai .us p{font-size:17px;color:var(--mut);margin:0 0 20px}
+#ai .stat{font:600 clamp(80px,10vw,120px)/1 var(--sans);color:var(--amber);margin:28px 0 12px;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+#ai .statl{font-size:16px;color:var(--mut);max-width:360px}
+#ai .three{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px}
+#ai .three .card{padding:22px}
+#ai .three b{display:block;color:#fff;margin-bottom:6px;font-weight:600}
+#ai .three span{font-size:14px;color:var(--mut)}
+
+/* cta */
+#ai .cta{text-align:center;padding:136px 0}
+#ai .cta h2{margin:0 auto 22px}
+#ai .cta p{color:var(--mut);margin:0 auto 40px;max-width:560px;font-size:17.5px}
+#ai .cta .eyebrow{text-transform:none;letter-spacing:.04em;font-size:14px}
+#ai .cta .eyebrow:before{display:none}
+
+#ai footer{border-top:1px solid var(--line);padding:32px 0;font-size:13.5px;color:var(--dim)}
+#ai footer .w{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+#ai footer .logo svg{height:28px}
+
+/* quick navigation */
+#ai .cmdk{position:fixed;inset:0;z-index:200;display:none;align-items:flex-start;justify-content:center;padding:14vh 16px 16px;background:rgba(5,8,16,.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#ai .cmdk.open{display:flex;animation:ai-fade .2s var(--e)}
+#ai .cmdk .box{width:100%;max-width:540px;border-radius:14px;background:#121b30;border:1px solid var(--line2);box-shadow:0 40px 120px -20px rgba(0,0,0,.8);overflow:hidden;animation:ai-pop .25s var(--e)}
+@keyframes ai-fade{from{opacity:0}}@keyframes ai-pop{from{opacity:0;transform:translateY(-8px)}}
+#ai .cmdk .ib{display:flex;align-items:center;gap:12px;padding:16px 18px;border-bottom:1px solid var(--line)}
+#ai .cmdk .ib span{color:var(--amber);font:500 15px var(--mono)}
+#ai .cmdk input{flex:1;background:none;border:0;outline:0;color:#fff;font:16px var(--sans)}
+#ai .cmdk input::placeholder{color:var(--dim)}
+#ai .cmdk ul{list-style:none;margin:0;padding:8px;max-height:min(380px,50vh);overflow:auto}
+#ai .cmdk li{display:flex;justify-content:space-between;align-items:center;padding:11px 12px;border-radius:8px;color:var(--mut);font-size:14.5px;cursor:pointer}
+#ai .cmdk li small{font:12px var(--mono);color:var(--dim)}
+#ai .cmdk li.sel{background:rgba(242,178,92,.1);color:#fff}
+#ai .cmdk li.sel small{color:var(--amber)}
+#ai .cmdk .ft{display:flex;gap:16px;padding:10px 18px;border-top:1px solid var(--line);font-size:12px;color:var(--dim)}
+#ai .cmdk .ft span{display:inline-flex;gap:6px;align-items:center}
+
+/* responsive */
+@media(max-width:1000px){
+  #ai .links{display:none}
+  #ai .hgrid,#ai .incgrid,#ai .bgrid,#ai .usgrid,#ai .fgrid{grid-template-columns:1fr;gap:48px}
+  #ai .fgrid .hd{position:static}
+  #ai .rail,#ai .shift{grid-template-columns:repeat(2,1fr)}
+  #ai .lg{grid-template-columns:repeat(2,1fr)}
+  #ai .trace{grid-template-columns:1fr;gap:10px}
+  #ai .trace li{padding:0}
+  #ai .trace li:not(:last-child):after{top:auto;bottom:-10px;right:auto;left:24px;width:1px;height:10px}
+  #ai .qlist{grid-template-columns:1fr}
+  #ai .bx{display:contents}
+  #ai .bgrid{gap:32px;grid-template-columns:minmax(0,1fr)}
+  #ai .pick{order:1;margin:0}#ai .radar{order:2}#ai .tiers{order:3}
+}
+@media(max-width:640px){
+  #ai .w{padding:0 16px}
+  #ai section{padding:88px 0}
+  #ai .hero{padding:132px 0 80px}
+  #ai .kbtn{display:none}
+  #ai .nav .navcta{padding:7px 12px;font-size:13.5px}
+  #ai .logo svg{height:32px}
+  #ai .tag{font-size:11px;letter-spacing:.08em}
+  #ai .rail,#ai .shift,#ai .bento,#ai .lg,#ai .three{grid-template-columns:1fr}
+  #ai .chg{padding:10px 12px}#ai .chg code{font-size:11px}#ai .chg span{font-size:13px}
+  #ai .lg .wide{grid-column:auto}
+  #ai .term{font-size:12px}
+  #ai .term .body{padding:16px}
+  #ai .node .o{width:38px;height:38px;border-radius:10px;font-size:11px}
+  #ai .node b{font-size:13px}#ai .node small{font-size:10.5px}
+  #ai .track{top:26px}
+  #ai .flowlab{grid-template-columns:1fr;gap:8px}#ai .flowlab div:first-child{margin:0}#ai .flowlab div:last-child{text-align:left}
+  #ai .loop{padding:22px 18px}
+  #ai .radar .ring .dt text{font-size:14px}
+  #ai .chart{padding:18px 14px 14px}
+  #ai .chart .legend .note{margin-left:0}
+  #ai .chart svg text{font-size:21px}
+  #ai .chart svg text.dl{font-size:24px}
+  #ai .chart .df text{transform:translateX(-40px)}
+  #ai details p{padding-right:4px}
+}
+@media(prefers-reduced-motion:reduce){
+  #ai *,#ai *:before,#ai *:after{animation:none!important;transition:none!important}
+  #ai.js [data-r]{opacity:1;transform:none}
+  #ai .chart .ln{stroke-dashoffset:0}#ai .chart .band{transform:none}#ai .chart .df{opacity:1}#ai .track .fill{transform:none}
+}
 </style>
 
-<div class="hero"><svg class="rings" viewBox="0 0 600 600" aria-hidden="true"><circle cx="300" cy="300" r="280" fill="#ff9a9a" fill-opacity=".05" stroke="#ff9a9a" stroke-opacity=".5" stroke-dasharray="3 6"/><circle cx="300" cy="300" r="210" fill="#ffd37a" fill-opacity=".05" stroke="#ffd37a" stroke-opacity=".5" stroke-dasharray="3 6"/><circle cx="300" cy="300" r="140" fill="#9fd0ff" fill-opacity=".05" stroke="#9fd0ff" stroke-opacity=".5" stroke-dasharray="3 6"/><circle cx="300" cy="300" r="70" fill="#7ee0b0" fill-opacity=".05" stroke="#7ee0b0" stroke-opacity=".5" stroke-dasharray="3 6"/><line x1="300" y1="300" x2="360.0" y2="300.0" stroke="#7ee0b0" stroke-opacity=".25"/><circle cx="360.0" cy="300.0" r="5" fill="#7ee0b0" fill-opacity=".8"/><line x1="300" y1="300" x2="284.6" y2="342.3" stroke="#7ee0b0" stroke-opacity=".25"/><circle cx="284.6" cy="342.3" r="5" fill="#7ee0b0" fill-opacity=".8"/><line x1="300" y1="300" x2="191.9" y2="260.7" stroke="#9fd0ff" stroke-opacity=".25"/><circle cx="191.9" cy="260.7" r="5" fill="#9fd0ff" fill-opacity=".8"/><line x1="300" y1="300" x2="360.0" y2="403.9" stroke="#9fd0ff" stroke-opacity=".25"/><circle cx="360.0" cy="403.9" r="5" fill="#9fd0ff" fill-opacity=".8"/><line x1="300" y1="300" x2="384.3" y2="229.3" stroke="#9fd0ff" stroke-opacity=".25"/><circle cx="384.3" cy="229.3" r="5" fill="#9fd0ff" fill-opacity=".8"/><line x1="300" y1="300" x2="139.8" y2="392.5" stroke="#ffd37a" stroke-opacity=".25"/><circle cx="139.8" cy="392.5" r="5" fill="#ffd37a" fill-opacity=".8"/><line x1="300" y1="300" x2="205.0" y2="135.5" stroke="#ffd37a" stroke-opacity=".25"/><circle cx="205.0" cy="135.5" r="5" fill="#ffd37a" fill-opacity=".8"/><line x1="300" y1="300" x2="483.2" y2="366.7" stroke="#ffd37a" stroke-opacity=".25"/><circle cx="483.2" cy="366.7" r="5" fill="#ffd37a" fill-opacity=".8"/><line x1="300" y1="300" x2="346.6" y2="126.1" stroke="#ffd37a" stroke-opacity=".25"/><circle cx="346.6" cy="126.1" r="5" fill="#ffd37a" fill-opacity=".8"/><line x1="300" y1="300" x2="276.9" y2="564.0" stroke="#ff9a9a" stroke-opacity=".25"/><circle cx="276.9" cy="564.0" r="5" fill="#ff9a9a" fill-opacity=".8"/><line x1="300" y1="300" x2="51.0" y2="321.8" stroke="#ff9a9a" stroke-opacity=".25"/><circle cx="51.0" cy="321.8" r="5" fill="#ff9a9a" fill-opacity=".8"/><line x1="300" y1="300" x2="544.3" y2="211.1" stroke="#ff9a9a" stroke-opacity=".25"/><circle cx="544.3" cy="211.1" r="5" fill="#ff9a9a" fill-opacity=".8"/><line x1="300" y1="300" x2="207.7" y2="46.3" stroke="#ff9a9a" stroke-opacity=".25"/><circle cx="207.7" cy="46.3" r="5" fill="#ff9a9a" fill-opacity=".8"/><text x="300" y="246" text-anchor="middle" font-size="11" letter-spacing="1.5" fill="#7ee0b0" fill-opacity=".7">CONTAINED</text><text x="300" y="176" text-anchor="middle" font-size="11" letter-spacing="1.5" fill="#9fd0ff" fill-opacity=".7">TEAM-LEVEL</text><text x="300" y="106" text-anchor="middle" font-size="11" letter-spacing="1.5" fill="#ffd37a" fill-opacity=".7">CROSS-TEAM</text><text x="512" y="162" transform="rotate(56 512 162)" text-anchor="middle" font-size="11" letter-spacing="1.5" fill="#ff9a9a" fill-opacity=".7">PLATFORM-WIDE</text><circle cx="300" cy="300" r="22" fill="#F2B25C" fill-opacity=".35"/><circle cx="300" cy="300" r="11" fill="#fff"/></svg><div class="w"><div class="nav"><a class="logo" href="#" aria-label="AIrambh home"><svg viewBox="36 18 590 160" role="img" aria-label="AIrambh"><g transform="translate(10,0)"><circle cx="140" cy="45" r="20" fill="none" stroke="#F2B25C" stroke-width="2" opacity="0.45"/><circle cx="140" cy="45" r="13" fill="#F2B25C"/><rect x="40" y="120" width="26" height="50" rx="7" fill="#FFFFFF"/><rect x="79" y="95" width="26" height="75" rx="7" fill="#F2B25C"/><rect x="118" y="65" width="26" height="105" rx="7" fill="#F2B25C"/></g><g transform="translate(230,40)"><text x="0" y="92" font-family="Poppins,system-ui,sans-serif" font-size="88"><tspan font-weight="700" fill="#F2B25C">AI</tspan><tspan font-weight="500" fill="#FFFFFF">rambh</tspan></text></g></svg></a></div><div class="hgrid">
-<div>
+<div class="prog" aria-hidden="true"></div>
+
+<header class="nav"><div class="w">
+<a class="logo" href="#top" aria-label="AIrambh home"><svg viewBox="36 18 590 160" role="img" aria-label="AIrambh"><g transform="translate(10,0)"><circle cx="140" cy="45" r="20" fill="none" stroke="#F2B25C" stroke-width="2" opacity="0.45"/><circle cx="140" cy="45" r="13" fill="#F2B25C"/><rect x="40" y="120" width="26" height="50" rx="7" fill="#FFFFFF"/><rect x="79" y="95" width="26" height="75" rx="7" fill="#F2B25C"/><rect x="118" y="65" width="26" height="105" rx="7" fill="#F2B25C"/></g><g transform="translate(230,40)"><text x="0" y="92" font-family="Poppins,system-ui,sans-serif" font-size="88"><tspan font-weight="700" fill="#F2B25C">AI</tspan><tspan font-weight="500" fill="#FFFFFF">rambh</tspan></text></g></svg></a>
+<nav class="links" aria-label="Sections">
+<a href="#how">The shift</a><a href="#incident">Incidents</a><a href="#blast">Blast radius</a><a href="#leaders">Leaders</a><a href="#faq">FAQ</a>
+</nav>
+<div class="nr">
+<button class="kbtn" type="button" data-cmdk aria-label="Open quick navigation">Jump to <kbd data-mod>&#8984;K</kbd></button>
+<a class="ghost navcta" href="#contact">Get in touch</a>
+</div>
+</div></header>
+
+<div class="hero" id="top"><div class="w"><div class="hgrid">
+<div data-r>
 <span class="tag">Prompt to production &middot; Blast radius &middot; Provenance</span>
 <h1>Every change, prompt to production.<br><span>With proof you can trust.</span></h1>
 <p class="sub">Code now comes from agents, from developers working with agents, and from developers alone. AIrambh matches the mix to how critical the change is, records where every line came from, and shows how far each change can reach. All inside the tools you already use. Agents take on more of the work, people and teams stay in charge, and trust goes up.</p>
-<a class="btn" href="#how">See the idea &darr;</a>
+<a class="btn" href="#how">See the idea <span class="ar">&darr;</span></a>
 <div class="chips"><span class="chip">Provenance on every change</span><span class="chip">Every rating explained</span><span class="chip">People stay in charge</span><span class="chip">Helps developers, never ranks them</span></div>
 </div>
-<div class="term" role="img" aria-label="A prompt becomes a pull request with its provenance recorded, which AIrambh rates as Cross-team reach with a suggested review path">
-<div class="bar"><i></i><i></i><i></i></div>
+<div class="stage" data-r style="--d:150ms"><div class="tilt">
+<div class="term" data-play role="img" aria-label="A prompt becomes a pull request with its provenance recorded, which AIrambh rates as Cross-team reach with a suggested review path">
+<div class="bar"><i></i><i></i><i></i><span>~/checkout</span><button class="rp" type="button" data-replay hidden>&#8635; replay</button></div>
 <div class="body">
-<div><span class="d">$</span> <span class="p">prompt</span> <span class="b">"make dates timezone-aware"</span></div>
-<div><span class="ok">&#10003;</span> <span class="p">PR #482 opened &middot; 14 files &middot; 2m</span></div>
-<div class="d">&nbsp;&nbsp;provenance: <span class="p">agent drafted &rarr; dev edited</span></div>
-<div><span class="y">&#9670; reach: Cross-team</span></div>
-<div class="d">&nbsp;&nbsp;why: <span class="blur">used by 4 teams &middot; owner differs</span></div>
-<div class="d">&nbsp;&nbsp;review: <span class="blur">owner sign-off + staged rollout</span></div>
-<div><span class="ok">&#9679;</span> <span class="p">trend: within your team's usual range</span></div>
-<div class="d">&nbsp;&nbsp;&#8627; owners notified in #platform-team</div>
+<div class="ln"><span class="d">$</span> <span class="p">prompt</span> <span class="b" data-type='"make dates timezone-aware"'>"make dates timezone-aware"</span></div>
+<div class="ln" data-wait="700"><span class="ok">&#10003;</span> <span class="p">PR #482 opened &middot; 14 files &middot; 2m</span></div>
+<div class="ln d">&nbsp;&nbsp;provenance: <span class="p">agent drafted &rarr; dev edited</span></div>
+<div class="ln" data-wait="500"><span class="y">&#9670; reach: Cross-team</span></div>
+<div class="ln d">&nbsp;&nbsp;why: <span class="blur">used by 4 teams &middot; owner differs</span></div>
+<div class="ln d">&nbsp;&nbsp;review: <span class="blur">owner sign-off + staged rollout</span></div>
+<div class="ln"><span class="ok">&#9679;</span> <span class="p">trend: within your team's usual range</span></div>
+<div class="ln d">&nbsp;&nbsp;&#8627; owners notified in #platform-team</div>
+</div></div>
 </div></div>
 </div></div></div>
 
-<section class="tools"><div class="w">
+<section id="tools"><div class="w">
+<div data-r><span class="eyebrow">Where it works</span>
 <h2>It lives where you already work</h2>
-<p class="lead">No new dashboard to babysit. AIrambh's agents work inside your existing tools, stay within the permissions those tools already have, and bring the insight to the people making the decision. They advise; your team decides.</p>
-<div class="tg">
-<div class="tc"><div class="tl">Plan</div><b>Jira</b><p>Every change linked back to the work that asked for it.</p></div>
-<div class="tc"><div class="tl">Build</div><b>Your IDE &middot; Claude &middot; Cursor &middot; Copilot</b><p>Know the reach of a change before you commit it.</p></div>
-<div class="tc"><div class="tl">Review &amp; ship</div><b>Git</b><p>Reach, reasons and provenance right on the pull request.</p></div>
-<div class="tc"><div class="tl">Collaborate</div><b>Slack &middot; Teams</b><p>The right owners hear about the right change, in the channel they already watch.</p></div>
+<p class="lead">No new dashboard to babysit. AIrambh's agents work inside your existing tools, stay within the permissions those tools already have, and bring the insight to the people making the decision. They advise; your team decides.</p></div>
+<div class="rail" data-stagger>
+<div class="card"><div class="st-n"><div class="k">Plan</div><span>01</span></div><b>Jira</b><p>Every change linked back to the work that asked for it.</p></div>
+<div class="card"><div class="st-n"><div class="k">Build</div><span>02</span></div><b>Your IDE &middot; Claude &middot; Cursor &middot; Copilot</b><p>Know the reach of a change before you commit it.</p></div>
+<div class="card"><div class="st-n"><div class="k">Review &amp; ship</div><span>03</span></div><b>Git</b><p>Reach, reasons and provenance right on the pull request.</p></div>
+<div class="card"><div class="st-n"><div class="k">Collaborate</div><span>04</span></div><b>Slack &middot; Teams</b><p>The right owners hear about the right change, in the channel they already watch.</p></div>
 </div></div></section>
 
-<section id="how"><div class="w">
+<section id="how" class="alt"><div class="w">
+<div data-r><span class="eyebrow">The shift</span>
 <h2>The SDLC wasn't built for agents</h2>
-<p class="lead">It assumed people wrote every line and someone could read every change. Now agents draft, people steer, and changes arrive faster than anyone can review. Keeping people in control takes new checkpoints, not more meetings. Teams and enterprises also need far more visibility into what is being built.</p>
-<div class="shift">
-<div class="sh"><div class="was">Who writes the code</div><div class="arr">People &rarr; <b>people and agents, matched to criticality</b></div></div>
-<div class="sh"><div class="was">What review checks</div><div class="arr">The diff &rarr; <b>its blast radius and provenance</b></div></div>
-<div class="sh"><div class="was">What gets measured</div><div class="arr">Velocity &rarr; <b>value, quality and cost, together</b></div></div>
-<div class="sh"><div class="was">When production breaks</div><div class="arr">Find the commit &rarr; <b>trace back to the prompt</b></div></div>
+<p class="lead">It assumed people wrote every line and someone could read every change. Now agents draft, people steer, and changes arrive faster than anyone can review. Keeping people in control takes new checkpoints, not more meetings. Teams and enterprises also need far more visibility into what is being built.</p></div>
+<div class="shift" data-stagger>
+<div class="card"><div class="k">Who writes the code</div><span class="from">People</span><span class="to">people and agents, matched to criticality</span></div>
+<div class="card"><div class="k">What review checks</div><span class="from">The diff</span><span class="to">its blast radius and provenance</span></div>
+<div class="card"><div class="k">What gets measured</div><span class="from">Velocity</span><span class="to">value, quality and cost, together</span></div>
+<div class="card"><div class="k">When production breaks</div><span class="from">Find the commit</span><span class="to">trace back to the prompt</span></div>
 </div>
-<p class="sublead">The fast part got faster. The hard part didn't.</p>
-<div class="flow">
-<div class="st fast">Prompt<small>seconds</small></div>
-<div class="st fast">Code<small>minutes</small></div>
-<div class="st slow">Review<small>hours</small></div>
-<div class="st slow">Merge<small>days</small></div>
-<div class="st slow">Production<small>where it counts</small></div>
+<p class="sublead" data-r>The fast part got faster. <span>The hard part didn't.</span></p>
+<div class="pipe" data-r role="img" aria-label="Prompt takes seconds and code takes minutes, both sped up by AI. Review takes hours, merge takes days, and production is where it counts, still where things break.">
+<div class="track"><span class="fill"></span><span class="pulse"></span></div>
+<div class="nodes">
+<div class="node fast"><div class="o">01</div><b>Prompt</b><small>seconds</small></div>
+<div class="node fast"><div class="o">02</div><b>Code</b><small>minutes</small></div>
+<div class="node slow"><div class="o">03</div><b>Review</b><small>hours</small></div>
+<div class="node slow"><div class="o">04</div><b>Merge</b><small>days</small></div>
+<div class="node slow"><div class="o">05</div><b>Production</b><small>where it counts</small></div>
 </div>
 <div class="flowlab"><div>&larr; AI sped this up</div><div>Still where things break &rarr;</div></div>
-<div class="loop"><span class="li">&#8634;</span><div><b>And when production breaks, the loop closes.</b> Go from the incident back to the release, the change, who or what wrote it, and the prompt that started it, so the right people fix it and the lesson lands in the right place.</div></div>
+</div>
+<div class="loop" data-r>
+<p><b>And when production breaks, the loop closes.</b> Go from the incident back to the release, the change, who or what wrote it, and the prompt that started it, so the right people fix it and the lesson lands in the right place.</p>
+<ol class="trace" aria-label="Trace from incident back to prompt">
+<li><button type="button"><span class="tk">Incident <span>1</span></span><span class="tv">checkout p99 &gt; target</span></button></li>
+<li><button type="button"><span class="tk">Release <span>2</span></span><span class="tv">deployed 41m ago</span></button></li>
+<li><button type="button"><span class="tk">Change <span>3</span></span><span class="tv">PR #482 &middot; 14 files</span></button></li>
+<li><button type="button"><span class="tk">Written by <span>4</span></span><span class="tv">agent drafted &rarr; dev edited</span></button></li>
+<li><button type="button"><span class="tk">Prompt <span>5</span></span><span class="tv">"make dates timezone-aware"</span></button></li>
+</ol>
+<div class="tnote">Select a step to trace back to it. Illustrative example.</div>
+</div>
 </div></section>
 
-<section class="inc"><div class="w"><div class="incgrid">
-<div>
+<section class="inc" id="incident"><div class="w"><div class="incgrid">
+<div data-r>
 <span class="eyebrow">When production breaks</span>
 <h2>Who should be in the room?</h2>
-<p class="lead2">In a distributed system, finding the right people was already hard. On-call rotations and dependency maps assume a person wrote the code and remembers why. When agents write and change code, that memory isn't there. AIrambh knows what changed, who or what wrote it, and how far it reaches, so the right owners, upstream and downstream, are brought in at the right time with the signals they need. AIrambh's agents then recommend how best to mitigate. Your team decides, and acts fast with confidence.</p>
+<p class="lead">In a distributed system, finding the right people was already hard. On-call rotations and dependency maps assume a person wrote the code and remembers why. When agents write and change code, that memory isn't there. AIrambh knows what changed, who or what wrote it, and how far it reaches, so the right owners, upstream and downstream, are brought in at the right time with the signals they need. AIrambh's agents then recommend how best to mitigate. Your team decides, and acts fast with confidence.</p>
 <ul class="ticks">
 <li>The change behind the incident</li>
 <li>Who or what wrote it, and who approved it</li>
@@ -170,117 +452,359 @@
 <li>A recommended way to mitigate, with the reasons, for your team to approve</li>
 </ul>
 </div>
-<div class="term" role="img" aria-label="An SLA breach is traced to a pull request, its provenance and blast radius, and the right owners are brought in">
-<div class="bar"><i></i><i></i><i></i></div>
+<div class="stage" data-r style="--d:150ms">
+<div class="term" data-play role="img" aria-label="An SLA breach is traced to a pull request, its provenance and blast radius, and the right owners are brought in">
+<div class="bar"><i></i><i></i><i></i><span>#inc-2417</span><button class="rp" type="button" data-replay hidden>&#8635; replay</button></div>
 <div class="body">
-<div><span class="r">&#9888; SLA breach</span> <span class="p">checkout p99 &gt; target</span></div>
-<div class="d">&nbsp;&nbsp;traced to: <span class="p">PR #482 &middot; deployed 41m ago</span></div>
-<div class="d">&nbsp;&nbsp;provenance: <span class="p">agent drafted &rarr; dev edited</span></div>
-<div class="d">&nbsp;&nbsp;blast radius: <span class="y">Cross-team &middot; 4 services</span></div>
-<div><span class="ok">&#8594;</span> <span class="p">bringing in:</span></div>
-<div class="d">&nbsp;&nbsp;payments on-call &middot; change author</div>
-<div class="d">&nbsp;&nbsp;<span class="blur">date-utils owner &middot; orders team</span></div>
-<div class="d">&nbsp;&nbsp;&#8627; context shared in #inc-2417</div>
-<div><span class="y">&#9670;</span> <span class="p">suggested mitigation:</span></div>
-<div class="d">&nbsp;&nbsp;<span class="p">roll back PR #482</span> &middot; <span class="blur">then fix forward</span></div>
+<div class="ln"><span class="r">&#9888; SLA breach</span> <span class="p">checkout p99 &gt; target</span></div>
+<div class="ln d" data-wait="600">&nbsp;&nbsp;traced to: <span class="p">PR #482 &middot; deployed 41m ago</span></div>
+<div class="ln d">&nbsp;&nbsp;provenance: <span class="p">agent drafted &rarr; dev edited</span></div>
+<div class="ln d">&nbsp;&nbsp;blast radius: <span class="y">Cross-team &middot; 4 services</span></div>
+<div class="ln" data-wait="500"><span class="ok">&#8594;</span> <span class="p">bringing in:</span></div>
+<div class="ln d">&nbsp;&nbsp;payments on-call &middot; change author</div>
+<div class="ln d">&nbsp;&nbsp;<span class="blur">date-utils owner &middot; orders team</span></div>
+<div class="ln d">&nbsp;&nbsp;&#8627; context shared in #inc-2417</div>
+<div class="ln" data-wait="500"><span class="y">&#9670;</span> <span class="p">suggested mitigation:</span></div>
+<div class="ln d">&nbsp;&nbsp;<span class="p">roll back PR #482</span> &middot; <span class="blur">then fix forward</span></div>
 </div></div>
+</div>
 </div></div></section>
 
-<section class="alt"><div class="w">
+<section class="alt" id="principles"><div class="w">
+<div data-r><span class="eyebrow">Principles</span>
 <h2>Four things we hold ourselves to</h2>
-<p class="lead">Speed without trust is risk. Trust without provenance is hope. Trust without measurement is a feeling.</p>
-<div class="g">
-<div class="c"><div class="k">Prompt to production</div><h3>Follow the whole journey</h3><p>Every change, whoever wrote it, is followed from the prompt or ticket that started it to the release that shipped it. Nothing reaches production as a surprise.</p></div>
-<div class="c"><div class="k">Provenance</div><h3>Know where every line came from</h3><p>Agent, developer with an agent, or developer alone: who wrote it, what prompted it and who checked it stay attached to the change, all the way to production.</p></div>
-<div class="c"><div class="k">Trustworthy</div><h3>Trust what you build, validate and deploy</h3><p>Each change gets a reach level and the reasons behind it. The more critical the change, the more a human leads, and people always have the final say. Agents stay within the boundaries of your tools and the limits you set.</p></div>
-<div class="c"><div class="k">Measurable</div><h3>Prove it, against your own past</h3><p>A few simple metrics, newly defined for the agentic era: speed, stability and what AI is actually worth, compared with each team's own history, not someone else's benchmark.</p></div>
+<p class="lead">Speed without trust is risk. Trust without provenance is hope. Trust without measurement is a feeling.</p></div>
+<div class="bento" data-stagger>
+<div class="card"><div class="k">Prompt to production</div><h3>Follow the whole journey</h3><p>Every change, whoever wrote it, is followed from the prompt or ticket that started it to the release that shipped it. Nothing reaches production as a surprise.</p></div>
+<div class="card"><div class="k">Provenance</div><h3>Know where every line came from</h3><p>Agent, developer with an agent, or developer alone: who wrote it, what prompted it and who checked it stay attached to the change, all the way to production.</p></div>
+<div class="card"><div class="k">Trustworthy</div><h3>Trust what you build, validate and deploy</h3><p>Each change gets a reach level and the reasons behind it. The more critical the change, the more a human leads, and people always have the final say. Agents stay within the boundaries of your tools and the limits you set.</p></div>
+<div class="card"><div class="k">Measurable</div><h3>Prove it, against your own past</h3><p>A few simple metrics, newly defined for the agentic era: speed, stability and what AI is actually worth, compared with each team's own history, not someone else's benchmark.</p></div>
 </div></div></section>
 
-<section><div class="w">
+<section id="blast"><div class="w">
+<div data-r><span class="eyebrow">Blast radius</span>
 <h2>Know the blast radius of every change</h2>
-<p class="lead">A one-line change to a shared helper can travel further than a 500-line feature. Reach, not size, should decide how much review a change gets and how much an agent does on its own.</p>
-<div class="tiers">
-<div class="t"><b>Contained</b>Stays inside one component. Agents can lead, with a fast path to merge.</div>
-<div class="t"><b>Team-level</b>Touches one team's code. Normal review.</div>
-<div class="t"><b>Cross-team</b>Reaches code other teams rely on. Owner gets a say.</div>
-<div class="t"><b>Platform-wide</b>Hits shared or core paths. Humans lead, full review, staged rollout.</div>
-</div></div></section>
-
-<section class="alt"><div class="w">
-<h2>Questions you already ask in standup</h2>
-<p class="lead">You can feel these. AIrambh gives you the evidence.</p>
-<div class="g">
-<div class="c"><p class="q">Is AI saving me time, or just moving the work into review?</p></div>
-<div class="c"><p class="q">Why does my tiny change wait as long as a risky one?</p></div>
-<div class="c"><p class="q">Did that agent just touch code another team owns?</p></div>
-<div class="c"><p class="q">Who wrote this, a person or an agent, and who checked it?</p></div>
-<div class="c"><p class="q">Production broke last night. Which change, and which prompt, caused it?</p></div>
-<div class="c"><p class="q">Are we actually getting better, or just busier?</p></div>
-</div></div></section>
-
-<section class="lead-sec"><div class="w">
-<span class="eyebrow">For engineering leaders</span>
-<h2>Am I getting my money's worth?</h2>
-<p class="lead2">AI spend is now a line item. AIrambh gives you a view of what it buys across productivity, quality and production, and guidance on how to organize people and agents to get more from it.</p>
-<div class="g lg">
-<div class="c dk"><h3>Cost and return</h3><p>What AI costs by team and tool, set against the productivity and quality it actually delivered.</p></div>
-<div class="c dk"><h3>Productivity and quality, read together</h3><p>Faster only counts if it holds up in production. See both in the same place.</p></div>
-
-<div class="c dk"><h3>Enough signal to decide</h3><p>Know when the evidence is strong enough to act on, and where you are flying blind.</p></div>
-<div class="c dk wide"><h3>The right mix of people and agents</h3><p>Guidance on how to shape teams for this era: where agents can lead, where people must, and what works in your organization. You shape the team; AIrambh shows you the evidence.</p></div>
-<div class="c dk"><h3>Production SLAs in view</h3><p>SLAs and incidents tied back to the changes, teams and agents behind them, with the right stakeholders involved and a recommended mitigation as they happen.</p></div>
-</div></div></section>
-
-<section><div class="w">
-<h2>Your team against its own normal</h2>
-<p class="lead">Simple metrics, read against your own history. The shaded band is what is normal for your team, learned from its history. A reading outside it starts a conversation, not a verdict.</p>
-<div class="chart">
-<svg viewBox="0 0 760 230" role="img" aria-label="Line chart: weekly lead time stays inside the usual range, then drifts above it in the last three weeks">
-<rect x="60" y="130" width="680" height="30" fill="#9fb0ff" fill-opacity=".25"/>
-<line x1="60" y1="190" x2="740" y2="190" stroke="#cbd5e1"/><line x1="60" y1="40" x2="60" y2="190" stroke="#cbd5e1"/>
-<text x="68" y="124" font-size="12" fill="#475569">usual range</text>
-<polyline points="60,148 122,142 184,151 245,139 307,145 369,148 431,136 493,142 555,145 616,118 678,94 740,76" fill="none" stroke="#1F2A44" stroke-width="3" stroke-linejoin="round"/>
-<circle cx="616" cy="118" r="5" fill="#e08a00"/><circle cx="678" cy="94" r="5" fill="#e08a00"/><circle cx="740" cy="76" r="5" fill="#e08a00"/>
-<text x="608" y="64" font-size="13" font-weight="600" fill="#b36b00">drift flagged</text>
-<text x="60" y="214" font-size="12" fill="#64748b">12 weeks ago</text><text x="740" y="214" font-size="12" fill="#64748b" text-anchor="end">this week</text>
-<text x="52" y="44" font-size="12" fill="#64748b" text-anchor="end">slower</text><text x="52" y="190" font-size="12" fill="#64748b" text-anchor="end">faster</text>
+<p class="lead">A one-line change to a shared helper can travel further than a 500-line feature. Reach, not size, should decide how much review a change gets and how much an agent does on its own.</p></div>
+<div class="bgrid">
+<div class="radar" data-r>
+<svg viewBox="0 0 500 500" aria-hidden="true">
+<g class="ring" data-t="3"><circle class="rc" cx="250" cy="250" r="226" fill="#FF9A9A" stroke="#FF9A9A" stroke-dasharray="2 6"/><text class="rl" x="250" y="40" text-anchor="middle" fill="#FF9A9A">PLATFORM-WIDE</text></g>
+<g class="ring" data-t="2"><circle class="rc" cx="250" cy="250" r="172" fill="#FFD37A" stroke="#FFD37A" stroke-dasharray="2 6"/><text class="rl" x="250" y="94" text-anchor="middle" fill="#FFD37A">CROSS-TEAM</text></g>
+<g class="ring" data-t="1"><circle class="rc" cx="250" cy="250" r="118" fill="#8EC5FF" stroke="#8EC5FF" stroke-dasharray="2 6"/><text class="rl" x="250" y="148" text-anchor="middle" fill="#8EC5FF">TEAM-LEVEL</text></g>
+<g class="ring" data-t="0"><circle class="rc" cx="250" cy="250" r="64" fill="#6FD6A4" stroke="#6FD6A4" stroke-dasharray="2 6"/><text class="rl" x="250" y="202" text-anchor="middle" fill="#6FD6A4">CONTAINED</text></g>
+<circle class="rip" cx="250" cy="250" r="226" fill="none" stroke="#F2B25C" stroke-width="1.5"/>
+<circle cx="250" cy="250" r="18" fill="#F2B25C" fill-opacity=".25"/>
+<circle cx="250" cy="250" r="8" fill="#fff"/>
 </svg>
-<p style="margin:10px 0 0;font-size:13px;color:#64748b">Illustrative data.</p>
+<div class="rcap"><code class="rf">date-utils/format.ts</code><span class="rs">7 services &middot; 4 teams</span></div>
+</div>
+<div class="bx">
+<div class="pick" data-r>
+<div class="pl">Pick a change</div>
+<div class="chgs" role="group" aria-label="Example changes">
+<button class="chg" type="button" data-t="0" aria-pressed="false"><code>checkout-ui/Button.tsx</code><span>Adjust button padding</span></button>
+<button class="chg" type="button" data-t="1" aria-pressed="false"><code>orders/api/list.ts</code><span>Add a filter to the orders list</span></button>
+<button class="chg" type="button" data-t="2" aria-pressed="false"><code>date-utils/format.ts</code><span>Make dates timezone-aware</span></button>
+<button class="chg" type="button" data-t="3" aria-pressed="false"><code>core/auth/session.ts</code><span>Shorten session expiry</span></button>
+</div>
+</div>
+<div class="tiers" data-r aria-live="polite">
+<div class="tier" data-t="0" style="--c:#6FD6A4"><i class="sw"></i><b>Contained</b><span>Stays inside one component. Agents can lead, with a fast path to merge.</span></div>
+<div class="tier" data-t="1" style="--c:#8EC5FF"><i class="sw"></i><b>Team-level</b><span>Touches one team's code. Normal review.</span></div>
+<div class="tier" data-t="2" style="--c:#FFD37A"><i class="sw"></i><b>Cross-team</b><span>Reaches code other teams rely on. Owner gets a say.</span></div>
+<div class="tier" data-t="3" style="--c:#FF9A9A"><i class="sw"></i><b>Platform-wide</b><span>Hits shared or core paths. Humans lead, full review, staged rollout.</span></div>
+</div>
+</div>
 </div></div></section>
 
-<section class="alt"><div class="w">
-<h2>Before you ask</h2>
-<details><summary>Does it score individual developers?</summary><p>No. It helps each developer work faster, but results are only reported for teams and repositories, with a minimum group size so no one person can be picked out.</p></details>
-<details><summary>Is this only for AI-written code?</summary><p>No. It covers changes written by agents, by developers working with agents, and by developers alone, and keeps the provenance of each.</p></details>
-<details><summary>Is this another tool my team has to log into?</summary><p>No. It works inside Git, Jira, your IDE, your coding agents and Slack or Teams, within the access those tools already have.</p></details>
-<details><summary>Does it replace code review?</summary><p>No. It points review at the changes that need it, so the safe ones move faster.</p></details>
-<details><summary>Is it for developers or for leadership?</summary><p>Both. Developers get help in the tools they use every day. Leaders get the view across teams: cost, value, quality and production health.</p></details>
-<details><summary>Can AI agents change our code?</summary><p>Only within limits you set, and people keep the final say on what ships. Every action is recorded, and you can switch them off.</p></details>
-</div></section>
+<section class="alt" id="standup"><div class="w">
+<div data-r><span class="eyebrow">Sound familiar?</span>
+<h2>Questions you already ask in standup</h2>
+<p class="lead">You can feel these. AIrambh gives you the evidence.</p></div>
+<ul class="qlist" data-stagger>
+<li>Is AI saving me time, or just moving the work into review?</li>
+<li>Why does my tiny change wait as long as a risky one?</li>
+<li>Did that agent just touch code another team owns?</li>
+<li>Who wrote this, a person or an agent, and who checked it?</li>
+<li>Production broke last night. Which change, and which prompt, caused it?</li>
+<li>Are we actually getting better, or just busier?</li>
+</ul></div></section>
 
-<section class="us"><div class="w"><div class="usgrid">
-<div>
-<span class="eyebrow dkb">Why us</span>
+<section class="lead-sec" id="leaders"><div class="w">
+<div data-r><span class="eyebrow">For engineering leaders</span>
+<h2>Am I getting my money's worth?</h2>
+<p class="lead">AI spend is now a line item. AIrambh gives you a view of what it buys across productivity, quality and production, and guidance on how to organize people and agents to get more from it.</p></div>
+<div class="lg" data-stagger>
+<div class="card"><h3>Cost and return</h3><p>What AI costs by team and tool, set against the productivity and quality it actually delivered.</p></div>
+<div class="card"><h3>Productivity and quality, read together</h3><p>Faster only counts if it holds up in production. See both in the same place.</p></div>
+<div class="card"><h3>Enough signal to decide</h3><p>Know when the evidence is strong enough to act on, and where you are flying blind.</p></div>
+<div class="card wide"><h3>The right mix of people and agents</h3><p>Guidance on how to shape teams for this era: where agents can lead, where people must, and what works in your organization. You shape the team; AIrambh shows you the evidence.</p></div>
+<div class="card"><h3>Production SLAs in view</h3><p>SLAs and incidents tied back to the changes, teams and agents behind them, with the right stakeholders involved and a recommended mitigation as they happen.</p></div>
+</div></div></section>
+
+<section id="metrics"><div class="w">
+<div data-r><span class="eyebrow">Measurement</span>
+<h2>Your team against its own normal</h2>
+<p class="lead">Simple metrics, read against your own history. The shaded band is what is normal for your team, learned from its history. A reading outside it starts a conversation, not a verdict.</p></div>
+<div class="card chart" data-r>
+<svg viewBox="0 0 760 230" role="img" aria-label="Line chart: weekly lead time stays inside the usual range, then drifts above it in the last three weeks">
+<g stroke="rgba(255,255,255,.05)"><line x1="60" y1="40" x2="740" y2="40"/><line x1="60" y1="90" x2="740" y2="90"/><line x1="60" y1="140" x2="740" y2="140"/></g>
+<rect class="band" x="60" y="130" width="680" height="30" fill="#8EC5FF" fill-opacity=".12" stroke="#8EC5FF" stroke-opacity=".25" stroke-dasharray="3 5"/>
+<line x1="60" y1="190" x2="740" y2="190" stroke="rgba(255,255,255,.14)"/><line x1="60" y1="40" x2="60" y2="190" stroke="rgba(255,255,255,.14)"/>
+<text x="68" y="124" font-size="11" fill="#8EC5FF" font-family="IBM Plex Mono,monospace" letter-spacing="1">USUAL RANGE</text>
+<polyline class="ln" pathLength="1" points="60,148 122,142 184,151 245,139 307,145 369,148 431,136 493,142 555,145 616,118 678,94 740,76" fill="none" stroke="#E9EDF6" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<g class="df">
+<circle cx="616" cy="118" r="5" fill="#F2B25C"/><circle cx="678" cy="94" r="5" fill="#F2B25C"/><circle cx="740" cy="76" r="5" fill="#F2B25C"/>
+<text class="dl" x="604" y="62" font-size="13" font-weight="600" fill="#F2B25C" font-family="IBM Plex Sans,sans-serif">drift flagged</text>
+</g>
+<text x="60" y="214" font-size="11.5" fill="#6C7894" font-family="IBM Plex Mono,monospace">12 weeks ago</text><text x="740" y="214" font-size="11.5" fill="#6C7894" text-anchor="end" font-family="IBM Plex Mono,monospace">this week</text>
+<text x="52" y="44" font-size="11.5" fill="#6C7894" text-anchor="end" font-family="IBM Plex Mono,monospace">slower</text><text x="52" y="190" font-size="11.5" fill="#6C7894" text-anchor="end" font-family="IBM Plex Mono,monospace">faster</text>
+<g class="cross"><line class="cx" x1="0" y1="40" x2="0" y2="190" stroke="rgba(255,255,255,.25)" stroke-dasharray="3 4"/><circle class="cd" r="6" fill="#0A0F1C" stroke="#fff" stroke-width="2"/>
+<g class="tt"><rect x="0" y="0" width="168" height="28" rx="6" fill="#1a2440" stroke="rgba(255,255,255,.15)"/><text class="tx" x="12" y="18.5" font-size="12" fill="#E9EDF6" font-family="IBM Plex Mono,monospace"></text></g></g>
+<rect class="hit" x="40" y="30" width="720" height="170" fill="transparent"/>
+</svg>
+<div class="legend"><span><i style="background:#E9EDF6"></i>Weekly lead time</span><span><i style="background:rgba(142,197,255,.35)"></i>Usual range</span><span><i style="background:#F2B25C"></i>Outside range</span><span class="note">Illustrative data.</span></div>
+</div></div></section>
+
+<section class="alt" id="faq"><div class="w"><div class="fgrid">
+<div class="hd" data-r><span class="eyebrow">FAQ</span>
+<h2>Before you ask</h2></div>
+<div data-r>
+<details><summary>Does it score individual developers?<span class="pm"></span></summary><p>No. It helps each developer work faster, but results are only reported for teams and repositories, with a minimum group size so no one person can be picked out.</p></details>
+<details><summary>Is this only for AI-written code?<span class="pm"></span></summary><p>No. It covers changes written by agents, by developers working with agents, and by developers alone, and keeps the provenance of each.</p></details>
+<details><summary>Is this another tool my team has to log into?<span class="pm"></span></summary><p>No. It works inside Git, Jira, your IDE, your coding agents and Slack or Teams, within the access those tools already have.</p></details>
+<details><summary>Does it replace code review?<span class="pm"></span></summary><p>No. It points review at the changes that need it, so the safe ones move faster.</p></details>
+<details><summary>Is it for developers or for leadership?<span class="pm"></span></summary><p>Both. Developers get help in the tools they use every day. Leaders get the view across teams: cost, value, quality and production health.</p></details>
+<details><summary>Can AI agents change our code?<span class="pm"></span></summary><p>Only within limits you set, and people keep the final say on what ships. Every action is recorded, and you can switch them off.</p></details>
+</div>
+</div></div></section>
+
+<section class="us" id="why"><div class="w"><div class="usgrid">
+<div data-r>
+<span class="eyebrow">Why us</span>
 <h2>Built by people who have lived it</h2>
-<div class="stat">100+</div>
+<div class="stat" data-count="100">100+</div>
 <p class="statl">years of combined software experience, from bare metal to cloud services used by tens to hundreds of millions of people.</p>
 </div>
-<div>
+<div data-r style="--d:120ms">
 <p>Our founding team has built platforms, services and applications across many domains and every layer of the stack. We have lived the development cycle, with all its pain points and nuances.</p>
 <p>Every team's software is unique, and in the agentic era those nuances matter more than ever. So we are rethinking the software lifecycle for this era from the ground up, and building AI-native tools that make you more productive, keep people and teams in charge, and help you ship code you can trust.</p>
 <div class="three">
-<div><b>The right sandboxes</b><span>Agents work in safe, contained environments.</span></div>
-<div><b>The right governance</b><span>Clear rules for what agents can do, set by your people.</span></div>
-<div><b>Metrics you can trust</b><span>Grounded in your own code and history.</span></div>
+<div class="card"><b>The right sandboxes</b><span>Agents work in safe, contained environments.</span></div>
+<div class="card"><b>The right governance</b><span>Clear rules for what agents can do, set by your people.</span></div>
+<div class="card"><b>Metrics you can trust</b><span>Grounded in your own code and history.</span></div>
 </div>
 </div>
 </div></div></section>
 
-<section class="cta" id="contact"><div class="w">
-<span class="eyebrow" style="text-transform:none;letter-spacing:.04em;font-size:15px">AIrambh &middot; from Aarambh (&#2310;&#2352;&#2306;&#2349;), &ldquo;the beginning&rdquo;</span>
+<section class="cta" id="contact"><div class="w" data-r>
+<span class="eyebrow">AIrambh &middot; from Aarambh (&#2310;&#2352;&#2306;&#2349;), &ldquo;the beginning&rdquo;</span>
 <h2>This is the beginning</h2>
 <p>The beginning of a new perspective on software development for the agentic era, built on simple, newly defined metrics. We are just getting started. If this sounds like a problem your team or organization lives with, we would love to hear how you build today.</p>
 <a class="btn" href="mailto:support@airambh.com?subject=Hello%20AIrambh">Get in touch</a>
 </div></section>
-<footer>&copy; AIrambh &middot; Aarambh: the beginning</footer>
+
+<footer><div class="w">
+<a class="logo" href="#top" aria-label="AIrambh home"><svg viewBox="36 18 590 160" role="img" aria-label="AIrambh"><g transform="translate(10,0)"><circle cx="140" cy="45" r="13" fill="#F2B25C"/><rect x="40" y="120" width="26" height="50" rx="7" fill="#FFFFFF"/><rect x="79" y="95" width="26" height="75" rx="7" fill="#F2B25C"/><rect x="118" y="65" width="26" height="105" rx="7" fill="#F2B25C"/></g><g transform="translate(230,40)"><text x="0" y="92" font-family="Poppins,system-ui,sans-serif" font-size="88"><tspan font-weight="700" fill="#F2B25C">AI</tspan><tspan font-weight="500" fill="#FFFFFF">rambh</tspan></text></g></svg></a>
+<span>&copy; AIrambh &middot; Aarambh: the beginning</span>
+</div></footer>
+
+<div class="cmdk" role="dialog" aria-modal="true" aria-label="Quick navigation"><div class="box">
+<div class="ib"><span>&rsaquo;</span><input type="text" placeholder="Jump to a section&hellip;" aria-label="Search sections" autocomplete="off" spellcheck="false"></div>
+<ul role="listbox"></ul>
+<div class="ft"><span><kbd>&uarr;</kbd><kbd>&darr;</kbd> navigate</span><span><kbd>&crarr;</kbd> open</span><span><kbd>esc</kbd> close</span></div>
+</div></div>
+
+<script>
+(function(){
+  var root=document.getElementById('ai'); if(!root) return;
+  root.classList.add('js');
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine=window.matchMedia('(pointer: fine)').matches;
+  var $=function(s,c){return (c||root).querySelector(s)}, $$=function(s,c){return Array.prototype.slice.call((c||root).querySelectorAll(s))};
+
+  if(!/Mac|iP(hone|ad|od)/.test(navigator.platform||navigator.userAgent)) $$('[data-mod]').forEach(function(k){k.textContent='Ctrl K'});
+
+  /* scroll progress + sticky header */
+  var prog=$('.prog'), nav=$('.nav'), ticking=false;
+  function onScroll(){
+    var d=document.documentElement, max=d.scrollHeight-window.innerHeight, y=window.pageYOffset;
+    prog.style.transform='scaleX('+(max>0?Math.min(1,y/max):0)+')';
+    nav.classList.toggle('stuck',y>24); ticking=false;
+  }
+  window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true}); onScroll();
+
+  /* in-page navigation, offset for the sticky header */
+  function jump(sel){
+    var t=sel==='#top'?root:$(sel); if(!t) return false;
+    var off=sel==='#top'?0:(nav?nav.offsetHeight:0);
+    var y=Math.max(0,t.getBoundingClientRect().top+window.pageYOffset-off+1);
+    try{window.scrollTo({top:y,behavior:reduce?'auto':'smooth'})}catch(_){window.scrollTo(0,y)}
+    if(history.replaceState&&sel!=='#top') history.replaceState(null,'',sel);
+    return true;
+  }
+  root.addEventListener('click',function(e){
+    var a=e.target.closest('a[href^="#"]'); if(!a||a.getAttribute('href').length<2) return;
+    if(jump(a.getAttribute('href'))) e.preventDefault();
+  });
+
+  /* reveal on scroll, with staggered children */
+  $$('[data-stagger]').forEach(function(p){Array.prototype.forEach.call(p.children,function(c,i){c.setAttribute('data-r','');c.style.setProperty('--d',(i*80)+'ms')})});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(!e.isIntersecting) return; var el=e.target; el.classList.add('in'); io.unobserve(el);
+    el.dispatchEvent(new CustomEvent('ai:reveal'));
+    setTimeout(function(){el.style.setProperty('--d','0ms');el.classList.add('done')},1600);
+  })},{threshold:.18,rootMargin:'0px 0px -6% 0px'});
+  $$('[data-r],.pipe,.chart').forEach(function(el){io.observe(el)});
+
+  /* cursor-aware edge light on cards and hero */
+  function track(el){el.addEventListener('pointermove',function(e){var r=el.getBoundingClientRect();el.style.setProperty('--mx',(e.clientX-r.left)+'px');el.style.setProperty('--my',(e.clientY-r.top)+'px')})}
+  if(fine){ $$('.card').forEach(track); track($('.hero')); }
+
+  /* slight tilt on the hero terminal */
+  var stage=$('.hero .stage'), tilt=$('.hero .tilt');
+  if(fine&&!reduce&&stage){
+    stage.addEventListener('pointermove',function(e){var r=stage.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;tilt.style.transform='rotateY('+(x*5)+'deg) rotateX('+(-y*5)+'deg)'});
+    stage.addEventListener('pointerleave',function(){tilt.style.transform=''});
+  }
+
+  /* terminal playback (replayable) */
+  function play(term){
+    var lines=$$('.ln',term), rp=$('[data-replay]',term);
+    term._run=(term._run||0)+1; var run=term._run;
+    if(reduce){lines.forEach(function(l){l.classList.add('on')});return}
+    lines.forEach(function(l){l.classList.remove('on')});
+    if(rp) rp.hidden=true;
+    var caret=term._caret||(term._caret=document.createElement('span')); caret.className='caret'; var i=0;
+    (function next(){
+      if(run!==term._run) return;
+      if(i>=lines.length){if(rp) rp.hidden=false;return}
+      var l=lines[i++]; l.classList.add('on'); l.appendChild(caret);
+      var t=$('[data-type]',l);
+      if(t){var full=t.getAttribute('data-type'),k=0;t.textContent='';
+        (function tick(){if(run!==term._run)return;t.textContent=full.slice(0,++k); if(k<full.length) setTimeout(tick,30+Math.random()*45); else setTimeout(next,450)})();
+      } else setTimeout(next,+(l.getAttribute('data-wait')||240));
+    })();
+  }
+  $$('[data-play]').forEach(function(t){
+    var host=t.closest('[data-r]')||t;
+    host.addEventListener('ai:reveal',function(){setTimeout(function(){play(t)},350)},{once:true});
+    var rp=$('[data-replay]',t); if(rp) rp.addEventListener('click',function(){play(t)});
+  });
+
+  /* incident trace: steps light up from incident back to prompt */
+  var steps=$$('.trace li'), tTimer=null;
+  function traceTo(n,animate){
+    clearTimeout(tTimer);
+    if(!animate||reduce){steps.forEach(function(s,i){s.classList.toggle('lit',i<=n)});return}
+    var i=0; steps.forEach(function(s){s.classList.remove('lit')});
+    (function step(){steps[i].classList.add('lit'); if(i++<n) tTimer=setTimeout(step,420)})();
+  }
+  steps.forEach(function(s,i){$('button',s).addEventListener('click',function(){traceTo(i,true)})});
+  var loop=$('.loop'); if(loop) loop.addEventListener('ai:reveal',function(){setTimeout(function(){traceTo(steps.length-1,true)},500)},{once:true});
+
+  /* blast radius explorer */
+  var R=[64,118,172,226], NS='http://www.w3.org/2000/svg', rip=$('.radar .rip');
+  var COL=['#6FD6A4','#8EC5FF','#FFD37A','#FF9A9A'];
+  var SVC=[[['checkout-ui',-35]],[['checkout-api',205],['cart',25]],[['orders',145],['payments',245],['invoices',325],['notifications',60]],[['auth',105],['gateway',195],['billing',285],['search',12]]];
+  var CAP=['1 service · 1 team','3 services · 1 team','7 services · 4 teams','11 services · every team'];
+  var FILES=['checkout-ui/Button.tsx','orders/api/list.ts','date-utils/format.ts','core/auth/session.ts'];
+  var rings=$$('.radar .ring').sort(function(a,b){return a.getAttribute('data-t')-b.getAttribute('data-t')});
+  SVC.forEach(function(list,t){list.forEach(function(s){
+    var rr=R[t]-(t?27:24), rad=s[1]*Math.PI/180, x=250+rr*Math.cos(rad), y=250+rr*Math.sin(rad), right=Math.cos(rad)>=0;
+    var g=document.createElementNS(NS,'g'); g.setAttribute('class','dt');
+    g.innerHTML='<line x1="250" y1="250" x2="'+x.toFixed(1)+'" y2="'+y.toFixed(1)+'" stroke="'+COL[t]+'" stroke-opacity=".28"/><circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="4.5" fill="'+COL[t]+'"/><text x="'+(x+(right?9:-9)).toFixed(1)+'" y="'+(y+3.5).toFixed(1)+'" text-anchor="'+(right?'start':'end')+'">'+s[0]+'</text>';
+    rings[t].appendChild(g);
+  })});
+  var chgs=$$('.chg'), tiers=$$('.tier'), tierBox=$('.tiers'), rf=$('.rf'), rs=$('.rs'), cur=-1, auto=null, user=false, timers=[];
+  function activate(t){
+    if(t===cur) return; cur=t;
+    timers.forEach(clearTimeout); timers=[];
+    chgs.forEach(function(b,i){b.setAttribute('aria-pressed',i===t?'true':'false')});
+    tierBox.classList.add('live'); tiers.forEach(function(x,i){x.classList.toggle('on',i===t)});
+    rf.textContent=FILES[t]; rs.textContent=CAP[t];
+    rings.forEach(function(g){g.classList.remove('lit','act')});
+    if(reduce){rings.forEach(function(g,i){g.classList.toggle('lit',i<=t);g.classList.toggle('act',i===t)});return}
+    for(var i=0;i<=t;i++)(function(i){timers.push(setTimeout(function(){rings[i].classList.add('lit');if(i===t)rings[i].classList.add('act')},i*230))})(i);
+    if(rip.animate) rip.animate([{transform:'scale(0)',opacity:.9},{transform:'scale('+(R[t]/226)+')',opacity:0}],{duration:400+t*260,easing:'cubic-bezier(.3,.6,.3,1)'});
+  }
+  function stop(){if(auto){clearInterval(auto);auto=null}}
+  chgs.forEach(function(b,i){
+    b.addEventListener('click',function(){user=true;stop();activate(i)});
+    if(fine) b.addEventListener('pointerenter',function(){user=true;stop();activate(i)});
+  });
+  activate(2);
+  var bio=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(e.isIntersecting&&!user&&!reduce&&!auto){var n=0;cur=-1;activate(0);auto=setInterval(function(){activate(++n%4)},3000)}
+    else if(!e.isIntersecting) stop();
+  })},{threshold:.35});
+  bio.observe($('#blast'));
+
+  /* chart hover */
+  var P=[[60,148],[122,142],[184,151],[245,139],[307,145],[369,148],[431,136],[493,142],[555,145],[616,118],[678,94],[740,76]];
+  var csvg=$('.chart svg'), hit=$('.chart .hit'), cross=$('.chart .cross'), cx=$('.chart .cx'), cd=$('.chart .cd'), tt=$('.chart .tt'), tx=$('.chart .tx');
+  function show(e){
+    var pt=csvg.createSVGPoint(); pt.x=e.clientX; pt.y=e.clientY; var m=csvg.getScreenCTM(); if(!m) return; var p=pt.matrixTransform(m.inverse());
+    var best=0; P.forEach(function(q,i){if(Math.abs(q[0]-p.x)<Math.abs(P[best][0]-p.x)) best=i});
+    var q=P[best], w=11-best, out=q[1]<130;
+    cx.setAttribute('x1',q[0]);cx.setAttribute('x2',q[0]);cd.setAttribute('cx',q[0]);cd.setAttribute('cy',q[1]);
+    cd.setAttribute('stroke',out?'#F2B25C':'#fff');
+    tx.textContent=(w===0?'This week':w+'w ago')+' · '+(out?'above range':'in range');
+    var k=Math.min(1.9,Math.max(1,420/csvg.clientWidth)), tw=168*k, th=28*k;
+    var bx=Math.min(Math.max(q[0]-tw/2,40),760-tw), by=q[1]-th-14<20?q[1]+14:q[1]-th-14;
+    tt.setAttribute('transform','translate('+bx+','+by+') scale('+k+')'); cross.classList.add('on');
+  }
+  hit.addEventListener('pointermove',show); hit.addEventListener('pointerdown',show);
+  hit.addEventListener('pointerleave',function(){cross.classList.remove('on')});
+
+  /* count up */
+  $$('[data-count]').forEach(function(el){
+    var host=el.closest('[data-r]'), end=+el.getAttribute('data-count');
+    host.addEventListener('ai:reveal',function(){
+      if(reduce) return; var t0=null; el.textContent='0+';
+      (function f(ts){if(!t0)t0=ts;var k=Math.min(1,(ts-t0)/1400),v=Math.round(end*(1-Math.pow(1-k,3)));el.textContent=v+'+';if(k<1)requestAnimationFrame(f)})(performance.now());
+    },{once:true});
+  });
+
+  /* active header link */
+  var links=$$('.links a'), map={};
+  links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a});
+  var nio=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(e.isIntersecting){links.forEach(function(a){a.classList.remove('on')}); if(map[e.target.id]) map[e.target.id].classList.add('on')}
+  })},{rootMargin:'-45% 0px -50% 0px'});
+  $$('section[id]').forEach(function(s){nio.observe(s)});
+
+  /* quick navigation (Cmd/Ctrl K) */
+  var ITEMS=[['See the idea','#how'],['Where it works','#tools'],['When production breaks','#incident'],['Principles','#principles'],['Blast radius','#blast'],['Questions from standup','#standup'],['For engineering leaders','#leaders'],['Your team against its own normal','#metrics'],['FAQ','#faq'],['Why us','#why'],['Get in touch','#contact'],['Email support@airambh.com','mailto:support@airambh.com?subject=Hello%20AIrambh']];
+  var ck=$('.cmdk'), inp=$('input',ck), ul=$('ul',ck), sel=0, shown=[], lastFocus=null;
+  function render(){
+    var q=inp.value.trim().toLowerCase();
+    shown=ITEMS.filter(function(it){return !q||it[0].toLowerCase().indexOf(q)>-1});
+    sel=Math.min(sel,Math.max(0,shown.length-1));
+    ul.innerHTML=shown.length?shown.map(function(it,i){return '<li role="option" data-i="'+i+'" class="'+(i===sel?'sel':'')+'" aria-selected="'+(i===sel)+'">'+it[0]+'<small>'+(it[1].indexOf('mailto')===0?'email':'section')+'</small></li>'}).join(''):'<li style="cursor:default">No matches</li>';
+    var s=$('li.sel',ul); if(s){var lt=s.offsetTop,lb=lt+s.offsetHeight; if(lt<ul.scrollTop) ul.scrollTop=lt-8; else if(lb>ul.scrollTop+ul.clientHeight) ul.scrollTop=lb-ul.clientHeight+8;}
+  }
+  function open(){lastFocus=document.activeElement;ck.classList.add('open');inp.value='';sel=0;render();setTimeout(function(){inp.focus()},10)}
+  function close(){ck.classList.remove('open');if(lastFocus&&lastFocus.focus){try{lastFocus.focus({preventScroll:true})}catch(_){}}}
+  function go(i){var it=shown[i]; if(!it) return; close();
+    if(it[1].indexOf('mailto')===0) window.location.href=it[1]; else jump(it[1]);
+  }
+  $$('[data-cmdk]').forEach(function(b){b.addEventListener('click',open)});
+  ck.addEventListener('click',function(e){if(e.target===ck) close()});
+  ul.addEventListener('click',function(e){var li=e.target.closest('li[data-i]'); go(li?+li.getAttribute('data-i'):sel)});
+  ul.addEventListener('pointermove',function(e){var li=e.target.closest('li[data-i]'); if(!li) return; var i=+li.getAttribute('data-i'); if(i===sel) return; sel=i; $$('li',ul).forEach(function(x,j){x.classList.toggle('sel',j===i);x.setAttribute('aria-selected',j===i)})});
+  inp.addEventListener('input',function(){sel=0;render()});
+  document.addEventListener('keydown',function(e){
+    if((e.metaKey||e.ctrlKey)&&(e.key==='k'||e.key==='K')){e.preventDefault();ck.classList.contains('open')?close():open();return}
+    if(!ck.classList.contains('open')) return;
+    if(e.key==='Escape'){e.preventDefault();close()}
+    else if(e.key==='ArrowDown'){e.preventDefault();sel=(sel+1)%Math.max(1,shown.length);render()}
+    else if(e.key==='ArrowUp'){e.preventDefault();sel=(sel-1+shown.length)%Math.max(1,shown.length);render()}
+    else if(e.key==='Enter'){e.preventDefault();go(sel)}
+    else if(e.key==='Tab'){e.preventDefault();inp.focus()}
+  });
+})();
+</script>
 </div>
+</body>
+</html>
