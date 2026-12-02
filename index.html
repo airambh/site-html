@@ -46,7 +46,8 @@
    "name": "AIrambh",
    "url": "https://airambh.com/",
    "logo": "https://airambh.com/assets/img/icon-512.png",
-   "email": "support@airambh.com",
+   "email": "founders@airambh.com",
+   "sameAs": ["https://www.linkedin.com/company/airambh/"],
    "description": "Every change, prompt to production, with proof you can trust. Provenance, blast radius and measurement for software built by people and agents."
   },
   {
@@ -84,7 +85,7 @@
      "name": "Is this another tool my team has to log into?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "No. It works inside Git, Jira, your IDE, your coding agents and Slack or Teams, within the access those tools already have."
+      "text": "No. It is designed to work inside Git, Jira, your IDE, your coding agents and Slack or Teams, within the access those tools already have."
      }
     },
     {
@@ -92,7 +93,7 @@
      "name": "Does it replace code review?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "No. It points review at the changes that need it, so the safe ones move faster."
+      "text": "No. It is built to point review at the changes that need it, so the safe ones move faster."
      }
     },
     {
@@ -101,6 +102,14 @@
      "acceptedAnswer": {
       "@type": "Answer",
       "text": "Both. Developers get help in the tools they use every day. Leaders get the view across teams: cost, value, quality and production health."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What happens to our code and data?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Your code stays yours. AIrambh is being built to work within the access your tools already grant and to read only what it needs to rate, trace and explain changes."
      }
     },
     {
@@ -123,25 +132,30 @@
 
 <header class="nav"><div class="w">
 <a class="logo" href="#top" aria-label="AIrambh home"><svg viewBox="36 18 590 160" role="img" aria-label="AIrambh"><g transform="translate(10,0)"><circle cx="140" cy="45" r="20" fill="none" stroke="#F2B25C" stroke-width="2" opacity="0.45"/><circle cx="140" cy="45" r="13" fill="#F2B25C"/><rect x="40" y="120" width="26" height="50" rx="7" fill="#FFFFFF"/><rect x="79" y="95" width="26" height="75" rx="7" fill="#F2B25C"/><rect x="118" y="65" width="26" height="105" rx="7" fill="#F2B25C"/></g><g transform="translate(230,40)"><text x="0" y="92" font-family="Poppins,system-ui,sans-serif" font-size="88"><tspan font-weight="700" fill="#F2B25C">AI</tspan><tspan font-weight="500" fill="#FFFFFF">rambh</tspan></text></g></svg></a>
-<nav class="links" aria-label="Sections">
-<a href="#how">The shift</a><a href="#incident">Incidents</a><a href="#blast">Blast radius</a><a href="#leaders">Leaders</a><a href="#faq">FAQ</a>
+<nav class="links" id="ai-links" aria-label="Sections">
+<a href="#blast">Blast radius</a><a href="#how">The shift</a><a href="#incident">Incidents</a><a href="#leaders">Leaders</a><a href="#faq">FAQ</a><a class="mlink" href="mailto:founders@airambh.com?subject=Hello%20AIrambh">founders@airambh.com</a>
 </nav>
 <div class="nr">
 <button class="kbtn" type="button" data-cmdk aria-label="Open quick navigation">Jump to <kbd data-mod>&#8984;K</kbd></button>
 <a class="ghost navcta" href="#contact">Get in touch</a>
+<button class="mbtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="ai-links"><span></span><span></span></button>
 </div>
 </div></header>
 
 <main id="main">
 <div class="hero" id="top"><div class="w"><div class="hgrid">
-<div data-r>
+<div class="hhead" data-r>
 <span class="tag">Prompt to production &middot; Blast radius &middot; Provenance</span>
-<h1>Every change, prompt to production.<br><span>With proof you can trust.</span></h1>
-<p class="sub">Code now comes from agents, from developers working with agents, and from developers alone. AIrambh matches the mix to how critical the change is, records where every line came from, and shows how far each change can reach. All inside the tools you already use. Agents take on more of the work, people and teams stay in charge, and trust goes up.</p>
-<a class="btn" href="#how">See the idea <span class="ar">&darr;</span></a>
-<div class="chips"><span class="chip">Provenance on every change</span><span class="chip">Every rating explained</span><span class="chip">People stay in charge</span><span class="chip">Helps developers, never ranks them</span></div>
+<h1>Every change, prompt to production.<br><span>One measurable pipeline, with proof you can trust.</span></h1>
 </div>
-<div class="stage" data-r style="--d:150ms"><div class="tilt">
+<div class="stage" data-r style="--d:150ms"><svg class="hrings" viewBox="0 0 600 600" aria-hidden="true" focusable="false">
+<circle cx="300" cy="300" r="286" fill="#FF9A9A" fill-opacity=".025" stroke="#FF9A9A" stroke-opacity=".35" stroke-dasharray="2 7"/>
+<circle cx="300" cy="300" r="214" fill="#FFD37A" fill-opacity=".03" stroke="#FFD37A" stroke-opacity=".38" stroke-dasharray="2 7"/>
+<circle cx="300" cy="300" r="142" fill="#8EC5FF" fill-opacity=".035" stroke="#8EC5FF" stroke-opacity=".4" stroke-dasharray="2 7"/>
+<circle cx="300" cy="300" r="70" fill="#6FD6A4" fill-opacity=".045" stroke="#6FD6A4" stroke-opacity=".45" stroke-dasharray="2 7"/>
+<circle class="hrip" cx="300" cy="300" r="286" fill="none" stroke="#F2B25C" stroke-opacity=".5" stroke-width="1.2"/>
+<circle cx="300" cy="300" r="20" fill="#F2B25C" fill-opacity=".22"/><circle cx="300" cy="300" r="8" fill="#fff" fill-opacity=".85"/>
+</svg><div class="tilt">
 <div class="term" data-play role="img" aria-label="A prompt becomes a pull request with its provenance recorded, which AIrambh rates as Cross-team reach with a suggested review path">
 <div class="bar"><i></i><i></i><i></i><span>~/checkout</span><button class="rp" type="button" data-replay hidden>&#8635; replay</button></div>
 <div class="body">
@@ -154,13 +168,57 @@
 <div class="ln"><span class="ok">&#9679;</span> <span class="p">trend: within your team's usual range</span></div>
 <div class="ln d">&nbsp;&nbsp;&#8627; owners notified in #platform-team</div>
 </div></div>
-</div></div>
+</div>
+<a class="thread" href="#blast"><span class="tn">1/3</span> Follow PR #482 from prompt to production <span aria-hidden="true">&darr;</span></a>
+</div>
+<div class="hbody" data-r style="--d:250ms">
+<p class="sub">Code now comes from agents, developers working with agents, and developers alone. AIrambh matches the mix to how critical each change is, records where every line came from, and shows how far it can reach, all inside the tools you already use. Agents take on more of the work, people stay in charge, and trust goes up.</p>
+<a class="btn" href="#blast">See the idea <span class="ar">&darr;</span></a>
+<div class="chips"><span class="chip">Provenance on every change</span><span class="chip">Every rating explained</span><span class="chip">People stay in charge</span><span class="chip">Helps developers, never ranks them</span></div>
+</div>
 </div></div></div>
 
-<section id="tools"><div class="w">
+<section id="blast"><div class="w">
+<div data-r><span class="eyebrow">Blast radius</span>
+<h2>Know the blast radius of every change</h2>
+<p class="lead">A one-line change to a shared helper can travel further than a 500-line feature. Reach, not size, should decide how much review a change gets and how much an agent does on its own.</p></div>
+<div class="bgrid">
+<div class="radar" data-r>
+<svg viewBox="0 0 500 500" aria-hidden="true">
+<g class="ring" data-t="3"><circle class="rc" cx="250" cy="250" r="226" fill="#FF9A9A" stroke="#FF9A9A" stroke-dasharray="2 6"/><text class="rl" x="250" y="40" text-anchor="middle" fill="#FF9A9A">PLATFORM-WIDE</text></g>
+<g class="ring" data-t="2"><circle class="rc" cx="250" cy="250" r="172" fill="#FFD37A" stroke="#FFD37A" stroke-dasharray="2 6"/><text class="rl" x="250" y="94" text-anchor="middle" fill="#FFD37A">CROSS-TEAM</text></g>
+<g class="ring" data-t="1"><circle class="rc" cx="250" cy="250" r="118" fill="#8EC5FF" stroke="#8EC5FF" stroke-dasharray="2 6"/><text class="rl" x="250" y="148" text-anchor="middle" fill="#8EC5FF">TEAM-LEVEL</text></g>
+<g class="ring" data-t="0"><circle class="rc" cx="250" cy="250" r="64" fill="#6FD6A4" stroke="#6FD6A4" stroke-dasharray="2 6"/><text class="rl" x="250" y="202" text-anchor="middle" fill="#6FD6A4">CONTAINED</text></g>
+<circle class="rip" cx="250" cy="250" r="226" fill="none" stroke="#F2B25C" stroke-width="1.5"/>
+<circle cx="250" cy="250" r="18" fill="#F2B25C" fill-opacity=".25"/>
+<circle cx="250" cy="250" r="8" fill="#fff"/>
+</svg>
+<div class="rcap"><code class="rf">date-utils/format.ts</code><span class="rs">7 services &middot; 4 teams</span></div>
+</div>
+<div class="bx">
+<div class="pick" data-r>
+<button class="thread" type="button" data-thread="2"><span class="tn">2/3</span> <span>PR #482 changed <code>date-utils/format.ts</code>. See its reach</span></button>
+<div class="pl">Pick a change</div>
+<div class="chgs" role="group" aria-label="Example changes">
+<button class="chg" type="button" data-t="0" aria-pressed="false"><code>checkout-ui/Button.tsx</code><span>Adjust button padding</span></button>
+<button class="chg" type="button" data-t="1" aria-pressed="false"><code>orders/api/list.ts</code><span>Add a filter to the orders list</span></button>
+<button class="chg" type="button" data-t="2" aria-pressed="false"><code>date-utils/format.ts</code><span>Make dates timezone-aware</span></button>
+<button class="chg" type="button" data-t="3" aria-pressed="false"><code>core/auth/session.ts</code><span>Shorten session expiry</span></button>
+</div>
+</div>
+<div class="tiers" data-r aria-live="polite">
+<div class="tier" data-t="0" style="--c:#6FD6A4"><i class="sw"></i><b>Contained</b><span>Stays inside one component. Agents can lead, with a fast path to merge.</span></div>
+<div class="tier" data-t="1" style="--c:#8EC5FF"><i class="sw"></i><b>Team-level</b><span>Touches one team's code. Normal review.</span></div>
+<div class="tier" data-t="2" style="--c:#FFD37A"><i class="sw"></i><b>Cross-team</b><span>Reaches code other teams rely on. Owner gets a say.</span></div>
+<div class="tier" data-t="3" style="--c:#FF9A9A"><i class="sw"></i><b>Platform-wide</b><span>Hits shared or core paths. Humans lead, full review, staged rollout.</span></div>
+</div>
+</div>
+</div></div></section>
+
+<section id="tools" class="alt"><div class="w">
 <div data-r><span class="eyebrow">Where it works</span>
 <h2>It lives where you already work</h2>
-<p class="lead">No new dashboard to babysit. AIrambh's agents work inside your existing tools, stay within the permissions those tools already have, and bring the insight to the people making the decision. They advise; your team decides.</p></div>
+<p class="lead">No new dashboard to babysit. AIrambh's agents are designed to work inside your existing tools, stay within the permissions those tools already have, and bring the insight to the people making the decision. They advise; your team decides.</p></div>
 <div class="rail" data-stagger>
 <div class="card"><div class="st-n"><div class="k">Plan</div><span>01</span></div><b>Jira</b><p>Every change linked back to the work that asked for it.</p></div>
 <div class="card"><div class="st-n"><div class="k">Build</div><span>02</span></div><b>Your IDE &middot; Claude &middot; Cursor &middot; Copilot</b><p>Know the reach of a change before you commit it.</p></div>
@@ -168,10 +226,10 @@
 <div class="card"><div class="st-n"><div class="k">Collaborate</div><span>04</span></div><b>Slack &middot; Teams</b><p>The right owners hear about the right change, in the channel they already watch.</p></div>
 </div></div></section>
 
-<section id="how" class="alt"><div class="w">
+<section id="how"><div class="w">
 <div data-r><span class="eyebrow">The shift</span>
 <h2>The SDLC wasn't built for agents</h2>
-<p class="lead">It assumed people wrote every line and someone could read every change. Now agents draft, people steer, and changes arrive faster than anyone can review. Keeping people in control takes new checkpoints, not more meetings. Teams and enterprises also need far more visibility into what is being built.</p></div>
+<p class="lead">It assumed people wrote every line and someone could read every change. Now agents draft, people steer, and changes arrive faster than anyone can review. Keeping people in control takes new checkpoints, not more meetings. Teams and enterprises also need far more visibility into what is being built. We call this the <b class="adlc">Agentic Development Lifecycle (ADLC)</b>.</p></div>
 <div class="shift" data-stagger>
 <div class="card"><div class="k">Who writes the code</div><span class="from">People</span><span class="to">people and agents, matched to criticality</span></div>
 <div class="card"><div class="k">What review checks</div><span class="from">The diff</span><span class="to">its blast radius and provenance</span></div>
@@ -203,11 +261,11 @@
 </div>
 </div></section>
 
-<section class="inc" id="incident"><div class="w"><div class="incgrid">
+<section class="inc alt" id="incident"><div class="w"><div class="incgrid">
 <div data-r>
 <span class="eyebrow">When production breaks</span>
 <h2>Who should be in the room?</h2>
-<p class="lead">In a distributed system, finding the right people was already hard. On-call rotations and dependency maps assume a person wrote the code and remembers why. When agents write and change code, that memory isn't there. AIrambh knows what changed, who or what wrote it, and how far it reaches, so the right owners, upstream and downstream, are brought in at the right time with the signals they need. AIrambh's agents then recommend how best to mitigate. Your team decides, and acts fast with confidence.</p>
+<p class="lead">In a distributed system, finding the right people was already hard. On-call rotations and dependency maps assume a person wrote the code and remembers why. When agents write and change code, that memory isn't there. AIrambh is built to know what changed, who or what wrote it, and how far it reaches, so the right owners, upstream and downstream, can be brought in at the right time with the signals they need. AIrambh's agents are designed to then recommend how best to mitigate. Your team decides, and acts fast with confidence.</p>
 <ul class="ticks">
 <li>The change behind the incident</li>
 <li>Who or what wrote it, and who approved it</li>
@@ -217,24 +275,25 @@
 </ul>
 </div>
 <div class="stage" data-r style="--d:150ms">
+<div class="thread tstatic"><span class="tn">3/3</span> 41 minutes after PR #482 shipped</div>
 <div class="term" data-play role="img" aria-label="An SLA breach is traced to a pull request, its provenance and blast radius, and the right owners are brought in">
 <div class="bar"><i></i><i></i><i></i><span>#inc-2417</span><button class="rp" type="button" data-replay hidden>&#8635; replay</button></div>
 <div class="body">
 <div class="ln"><span class="r">&#9888; SLA breach</span> <span class="p">checkout p99 &gt; target</span></div>
-<div class="ln d" data-wait="600">&nbsp;&nbsp;traced to: <span class="p">PR #482 &middot; deployed 41m ago</span></div>
+<div class="ln d" data-wait="350">&nbsp;&nbsp;traced to: <span class="p">PR #482 &middot; deployed 41m ago</span></div>
 <div class="ln d">&nbsp;&nbsp;provenance: <span class="p">agent drafted &rarr; dev edited</span></div>
 <div class="ln d">&nbsp;&nbsp;blast radius: <span class="y">Cross-team &middot; 4 services</span></div>
-<div class="ln" data-wait="500"><span class="ok">&#8594;</span> <span class="p">bringing in:</span></div>
+<div class="ln" data-wait="300"><span class="ok">&#8594;</span> <span class="p">bringing in:</span></div>
 <div class="ln d">&nbsp;&nbsp;payments on-call &middot; change author</div>
 <div class="ln d">&nbsp;&nbsp;<span class="blur">date-utils owner &middot; orders team</span></div>
 <div class="ln d">&nbsp;&nbsp;&#8627; context shared in #inc-2417</div>
-<div class="ln" data-wait="500"><span class="y">&#9670;</span> <span class="p">suggested mitigation:</span></div>
+<div class="ln" data-wait="300"><span class="y">&#9670;</span> <span class="p">suggested mitigation:</span></div>
 <div class="ln d">&nbsp;&nbsp;<span class="p">roll back PR #482</span> &middot; <span class="blur">then fix forward</span></div>
 </div></div>
 </div>
 </div></div></section>
 
-<section class="alt" id="principles"><div class="w">
+<section id="principles"><div class="w">
 <div data-r><span class="eyebrow">Principles</span>
 <h2>Four things we hold ourselves to</h2>
 <p class="lead">Speed without trust is risk. Trust without provenance is hope. Trust without measurement is a feeling.</p></div>
@@ -245,59 +304,10 @@
 <div class="card"><div class="k">Measurable</div><h3>Prove it, against your own past</h3><p>A few simple metrics, newly defined for the agentic era: speed, stability and what AI is actually worth, compared with each team's own history, not someone else's benchmark.</p></div>
 </div></div></section>
 
-<section id="blast"><div class="w">
-<div data-r><span class="eyebrow">Blast radius</span>
-<h2>Know the blast radius of every change</h2>
-<p class="lead">A one-line change to a shared helper can travel further than a 500-line feature. Reach, not size, should decide how much review a change gets and how much an agent does on its own.</p></div>
-<div class="bgrid">
-<div class="radar" data-r>
-<svg viewBox="0 0 500 500" aria-hidden="true">
-<g class="ring" data-t="3"><circle class="rc" cx="250" cy="250" r="226" fill="#FF9A9A" stroke="#FF9A9A" stroke-dasharray="2 6"/><text class="rl" x="250" y="40" text-anchor="middle" fill="#FF9A9A">PLATFORM-WIDE</text></g>
-<g class="ring" data-t="2"><circle class="rc" cx="250" cy="250" r="172" fill="#FFD37A" stroke="#FFD37A" stroke-dasharray="2 6"/><text class="rl" x="250" y="94" text-anchor="middle" fill="#FFD37A">CROSS-TEAM</text></g>
-<g class="ring" data-t="1"><circle class="rc" cx="250" cy="250" r="118" fill="#8EC5FF" stroke="#8EC5FF" stroke-dasharray="2 6"/><text class="rl" x="250" y="148" text-anchor="middle" fill="#8EC5FF">TEAM-LEVEL</text></g>
-<g class="ring" data-t="0"><circle class="rc" cx="250" cy="250" r="64" fill="#6FD6A4" stroke="#6FD6A4" stroke-dasharray="2 6"/><text class="rl" x="250" y="202" text-anchor="middle" fill="#6FD6A4">CONTAINED</text></g>
-<circle class="rip" cx="250" cy="250" r="226" fill="none" stroke="#F2B25C" stroke-width="1.5"/>
-<circle cx="250" cy="250" r="18" fill="#F2B25C" fill-opacity=".25"/>
-<circle cx="250" cy="250" r="8" fill="#fff"/>
-</svg>
-<div class="rcap"><code class="rf">date-utils/format.ts</code><span class="rs">7 services &middot; 4 teams</span></div>
-</div>
-<div class="bx">
-<div class="pick" data-r>
-<div class="pl">Pick a change</div>
-<div class="chgs" role="group" aria-label="Example changes">
-<button class="chg" type="button" data-t="0" aria-pressed="false"><code>checkout-ui/Button.tsx</code><span>Adjust button padding</span></button>
-<button class="chg" type="button" data-t="1" aria-pressed="false"><code>orders/api/list.ts</code><span>Add a filter to the orders list</span></button>
-<button class="chg" type="button" data-t="2" aria-pressed="false"><code>date-utils/format.ts</code><span>Make dates timezone-aware</span></button>
-<button class="chg" type="button" data-t="3" aria-pressed="false"><code>core/auth/session.ts</code><span>Shorten session expiry</span></button>
-</div>
-</div>
-<div class="tiers" data-r aria-live="polite">
-<div class="tier" data-t="0" style="--c:#6FD6A4"><i class="sw"></i><b>Contained</b><span>Stays inside one component. Agents can lead, with a fast path to merge.</span></div>
-<div class="tier" data-t="1" style="--c:#8EC5FF"><i class="sw"></i><b>Team-level</b><span>Touches one team's code. Normal review.</span></div>
-<div class="tier" data-t="2" style="--c:#FFD37A"><i class="sw"></i><b>Cross-team</b><span>Reaches code other teams rely on. Owner gets a say.</span></div>
-<div class="tier" data-t="3" style="--c:#FF9A9A"><i class="sw"></i><b>Platform-wide</b><span>Hits shared or core paths. Humans lead, full review, staged rollout.</span></div>
-</div>
-</div>
-</div></div></section>
-
-<section class="alt" id="standup"><div class="w">
-<div data-r><span class="eyebrow">Sound familiar?</span>
-<h2>Questions you already ask in standup</h2>
-<p class="lead">You can feel these. AIrambh gives you the evidence.</p></div>
-<ul class="qlist" data-stagger>
-<li>Is AI saving me time, or just moving the work into review?</li>
-<li>Why does my tiny change wait as long as a risky one?</li>
-<li>Did that agent just touch code another team owns?</li>
-<li>Who wrote this, a person or an agent, and who checked it?</li>
-<li>Production broke last night. Which change, and which prompt, caused it?</li>
-<li>Are we actually getting better, or just busier?</li>
-</ul></div></section>
-
 <section class="lead-sec" id="leaders"><div class="w">
 <div data-r><span class="eyebrow">For engineering leaders</span>
 <h2>Am I getting my money's worth?</h2>
-<p class="lead">AI spend is now a line item. AIrambh gives you a view of what it buys across productivity, quality and production, and guidance on how to organize people and agents to get more from it.</p></div>
+<p class="lead">AI spend is now a line item. AIrambh is designed to give you a view of what it buys across productivity, quality and production, and guidance on how to organize people and agents to get more from it.</p></div>
 <div class="lg" data-stagger>
 <div class="card"><h3>Cost and return</h3><p>What AI costs by team and tool, set against the productivity and quality it actually delivered.</p></div>
 <div class="card"><h3>Productivity and quality, read together</h3><p>Faster only counts if it holds up in production. See both in the same place.</p></div>
@@ -330,28 +340,43 @@
 <div class="legend"><span><i style="background:#E9EDF6"></i>Weekly lead time</span><span><i style="background:rgba(142,197,255,.35)"></i>Usual range</span><span><i style="background:#F2B25C"></i>Outside range</span><span class="note">Illustrative data.</span></div>
 </div></div></section>
 
-<section class="alt" id="faq"><div class="w"><div class="fgrid">
+<section class="alt" id="standup"><div class="w">
+<div data-r><span class="eyebrow">Sound familiar?</span>
+<h2>Questions you already ask in standup</h2>
+<p class="lead">You can feel these. AIrambh is built to give you the evidence.</p></div>
+<ul class="qlist" data-stagger>
+<li>Is AI saving me time, or just moving the work into review?</li>
+<li>Why does my tiny change wait as long as a risky one?</li>
+<li>Did that agent just touch code another team owns?</li>
+<li>Who wrote this, a person or an agent, and who checked it?</li>
+<li>Production broke last night. Which change, and which prompt, caused it?</li>
+<li>Are we actually getting better, or just busier?</li>
+</ul></div></section>
+
+<section id="faq"><div class="w"><div class="fgrid">
 <div class="hd" data-r><span class="eyebrow">FAQ</span>
 <h2>Before you ask</h2></div>
 <div data-r>
 <details><summary>Does it score individual developers?<span class="pm"></span></summary><p>No. It helps each developer work faster, but results are only reported for teams and repositories, with a minimum group size so no one person can be picked out.</p></details>
 <details><summary>Is this only for AI-written code?<span class="pm"></span></summary><p>No. It covers changes written by agents, by developers working with agents, and by developers alone, and keeps the provenance of each.</p></details>
-<details><summary>Is this another tool my team has to log into?<span class="pm"></span></summary><p>No. It works inside Git, Jira, your IDE, your coding agents and Slack or Teams, within the access those tools already have.</p></details>
-<details><summary>Does it replace code review?<span class="pm"></span></summary><p>No. It points review at the changes that need it, so the safe ones move faster.</p></details>
+<details><summary>Is this another tool my team has to log into?<span class="pm"></span></summary><p>No. It is designed to work inside Git, Jira, your IDE, your coding agents and Slack or Teams, within the access those tools already have.</p></details>
+<details><summary>Does it replace code review?<span class="pm"></span></summary><p>No. It is built to point review at the changes that need it, so the safe ones move faster.</p></details>
 <details><summary>Is it for developers or for leadership?<span class="pm"></span></summary><p>Both. Developers get help in the tools they use every day. Leaders get the view across teams: cost, value, quality and production health.</p></details>
+<details><summary>What happens to our code and data?<span class="pm"></span></summary><p>Your code stays yours. AIrambh is being built to work within the access your tools already grant and to read only what it needs to rate, trace and explain changes.</p></details>
 <details><summary>Can AI agents change our code?<span class="pm"></span></summary><p>Only within limits you set, and people keep the final say on what ships. Every action is recorded, and you can switch them off.</p></details>
 </div>
 </div></div></section>
 
-<section class="us" id="why"><div class="w"><div class="usgrid">
+<section class="us alt" id="why"><div class="w"><div class="usgrid">
 <div data-r>
 <span class="eyebrow">Why us</span>
 <h2>Built by people who have lived it</h2>
 <div class="stat" data-count="100">100+</div>
 <p class="statl">years of combined software experience, from bare metal to cloud services used by tens to hundreds of millions of people.</p>
+<p class="pat"><b>14</b><span>patents across speech recognition, conversational AI, media delivery and platform technologies.</span></p>
 </div>
 <div data-r style="--d:120ms">
-<p>Our founding team has built platforms, services and applications across many domains and every layer of the stack. We have lived the development cycle, with all its pain points and nuances.</p>
+<p>Our founding team has built platforms, services and applications at Microsoft, VMware, Samsung and Trumio, across many domains and every layer of the stack. We have lived the development cycle, with all its pain points and nuances.</p>
 <p>Every team's software is unique, and in the agentic era those nuances matter more than ever. So we are rethinking the software lifecycle for this era from the ground up, and building AI-native tools that make you more productive, keep people and teams in charge, and help you ship code you can trust.</p>
 <div class="three">
 <div class="card"><b>The right sandboxes</b><span>Agents work in safe, contained environments.</span></div>
@@ -365,12 +390,15 @@
 <span class="eyebrow">AIrambh &middot; from Aarambh (&#2310;&#2352;&#2306;&#2349;), &ldquo;the beginning&rdquo;</span>
 <h2>This is the beginning</h2>
 <p>The beginning of a new perspective on software development for the agentic era, built on simple, newly defined metrics. We are just getting started. If this sounds like a problem your team or organization lives with, we would love to hear how you build today.</p>
-<a class="btn" href="mailto:support@airambh.com?subject=Hello%20AIrambh">Get in touch</a>
+<a class="btn" href="mailto:founders@airambh.com?subject=Hello%20AIrambh">Get in touch</a>
+<p class="mail">or write to us at <a href="mailto:founders@airambh.com?subject=Hello%20AIrambh">founders@airambh.com</a></p>
 </div></section>
 </main>
 
 <footer><div class="w">
 <a class="logo" href="#top" aria-label="AIrambh home"><svg viewBox="36 18 590 160" role="img" aria-label="AIrambh"><g transform="translate(10,0)"><circle cx="140" cy="45" r="13" fill="#F2B25C"/><rect x="40" y="120" width="26" height="50" rx="7" fill="#FFFFFF"/><rect x="79" y="95" width="26" height="75" rx="7" fill="#F2B25C"/><rect x="118" y="65" width="26" height="105" rx="7" fill="#F2B25C"/></g><g transform="translate(230,40)"><text x="0" y="92" font-family="Poppins,system-ui,sans-serif" font-size="88"><tspan font-weight="700" fill="#F2B25C">AI</tspan><tspan font-weight="500" fill="#FFFFFF">rambh</tspan></text></g></svg></a>
+<span class="built">This site was built by people working with agents.</span>
+<span class="fl"><a href="https://www.linkedin.com/company/airambh/" target="_blank" rel="noopener">LinkedIn</a></span>
 <span>&copy; AIrambh &middot; Aarambh: the beginning</span>
 </div></footer>
 

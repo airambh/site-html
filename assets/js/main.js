@@ -7,6 +7,16 @@
 
   if(!/Mac|iP(hone|ad|od)/.test(navigator.platform||navigator.userAgent)) $$('[data-mod]').forEach(function(k){k.textContent='Ctrl K'});
 
+  /* mobile menu */
+  var mbtn=$('.mbtn'), navEl=$('.nav');
+  function setMenu(open){navEl.classList.toggle('open',open);if(mbtn){mbtn.setAttribute('aria-expanded',open?'true':'false');mbtn.setAttribute('aria-label',open?'Close menu':'Open menu')}}
+  if(mbtn){
+    mbtn.addEventListener('click',function(){setMenu(!navEl.classList.contains('open'))});
+    $$('.links a').forEach(function(a){a.addEventListener('click',function(){setMenu(false)})});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&navEl.classList.contains('open')){setMenu(false);mbtn.focus()}});
+    window.addEventListener('resize',function(){if(window.innerWidth>1000) setMenu(false)});
+  }
+
   /* scroll progress + sticky header */
   var prog=$('.prog'), nav=$('.nav'), ticking=false;
   function onScroll(){
@@ -65,7 +75,7 @@
       var t=$('[data-type]',l);
       if(t){var full=t.getAttribute('data-type'),k=0;t.textContent='';
         (function tick(){if(run!==term._run)return;t.textContent=full.slice(0,++k); if(k<full.length) setTimeout(tick,30+Math.random()*45); else setTimeout(next,450)})();
-      } else setTimeout(next,+(l.getAttribute('data-wait')||240));
+      } else setTimeout(next,+(l.getAttribute('data-wait')||170));
     })();
   }
   $$('[data-play]').forEach(function(t){
@@ -116,6 +126,7 @@
     if(fine) b.addEventListener('pointerenter',function(){user=true;stop();activate(i)});
   });
   activate(2);
+  $$('[data-thread]').forEach(function(b){b.addEventListener('click',function(){user=true;stop();activate(+b.getAttribute('data-thread'))})});
   var bio=new IntersectionObserver(function(es){es.forEach(function(e){
     if(e.isIntersecting&&!user&&!reduce&&!auto){var n=0;cur=-1;activate(0);auto=setInterval(function(){activate(++n%4)},3000)}
     else if(!e.isIntersecting) stop();
@@ -150,14 +161,14 @@
 
   /* active header link */
   var links=$$('.links a'), map={};
-  links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a});
+  links.forEach(function(a){var h=a.getAttribute('href');if(h.charAt(0)==='#') map[h.slice(1)]=a});
   var nio=new IntersectionObserver(function(es){es.forEach(function(e){
     if(e.isIntersecting){links.forEach(function(a){a.classList.remove('on')}); if(map[e.target.id]) map[e.target.id].classList.add('on')}
   })},{rootMargin:'-45% 0px -50% 0px'});
   $$('section[id]').forEach(function(s){nio.observe(s)});
 
   /* quick navigation (Cmd/Ctrl K) */
-  var ITEMS=[['See the idea','#how'],['Where it works','#tools'],['When production breaks','#incident'],['Principles','#principles'],['Blast radius','#blast'],['Questions from standup','#standup'],['For engineering leaders','#leaders'],['Your team against its own normal','#metrics'],['FAQ','#faq'],['Why us','#why'],['Get in touch','#contact'],['Email support@airambh.com','mailto:support@airambh.com?subject=Hello%20AIrambh']];
+  var ITEMS=[['Blast radius','#blast'],['Where it works','#tools'],['The shift','#how'],['When production breaks','#incident'],['Principles','#principles'],['For engineering leaders','#leaders'],['Your team against its own normal','#metrics'],['Questions from standup','#standup'],['FAQ','#faq'],['Why us','#why'],['Get in touch','#contact'],['Email founders@airambh.com','mailto:founders@airambh.com?subject=Hello%20AIrambh']];
   var ck=$('.cmdk'), inp=$('input',ck), ul=$('ul',ck), sel=0, shown=[], lastFocus=null;
   function render(){
     var q=inp.value.trim().toLowerCase();
